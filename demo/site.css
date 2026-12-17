@@ -83,33 +83,40 @@ h1 span::after { position: absolute; z-index: -1; right: -5px; bottom: 5px; left
 .sticker-b { right: -12px; bottom: 29px; width: 27px; height: 27px; border-radius: 50%; color: #e6ac3a; font-size: 17px; transform: rotate(9deg); }
 
 .character-board { padding-bottom: 14px; }
-.character-scene { position: relative; display: grid; min-height: 236px; place-items: center; overflow: hidden; border-radius: 15px; background: #f2f5e9; }
-.character-scene::before { position: absolute; width: 190px; height: 190px; border-radius: 50%; background: #e5ecd8; content: ""; }
-.moko-character { position: relative; z-index: 1; width: 205px; max-width: 74%; overflow: visible; }
-.moko-sprout { fill: #a8c38f; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.moko-outline { fill: #fff9ed; stroke: var(--ink); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
-.moko-patch { fill: #f2cbb0; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-.moko-eyes { transform-box: fill-box; transform-origin: center; animation: moko-blink 4.8s ease-in-out infinite; }
-.moko-eyes ellipse { fill: var(--ink); }
-.moko-mouth, .moko-foot, .moko-arm, .moko-arm-detail { fill: none; stroke: var(--ink); stroke-linecap: round; stroke-linejoin: round; }
-.moko-mouth { stroke-width: 2.7; }
-.moko-foot { stroke-width: 3; }
-.moko-arm { stroke-width: 4; }
-.moko-arm-right { transform-box: view-box; transform-origin: 165px 132px; animation: moko-wave 3.8s ease-in-out infinite; }
-.moko-arm-detail { stroke-width: 2; }
-.character-shadow { position: absolute; z-index: 0; bottom: 17px; left: 50%; width: 88px; height: 13px; border-radius: 50%; background: rgba(41,39,36,.14); transform: translateX(-50%); animation: moko-shadow 7.2s ease-in-out infinite; }
-.character-spark { position: absolute; z-index: 2; color: #e7ab4d; font-size: 20px; }
+.character-scene { position: relative; display: grid; min-height: 236px; place-items: center; overflow: hidden; border-radius: 15px; background: #f1f1f0; }
+.character-scene::before { position: absolute; width: 190px; height: 190px; border-radius: 50%; background: #e2e2e0; content: ""; }
+.character-board .board-heading i { background: #777a7e; box-shadow: 0 0 0 3px #e0e1e2; }
+.character-board .board-status { color: #777a7e; }
+.sumi-character { position: relative; z-index: 1; width: 205px; max-width: 74%; overflow: visible; }
+.sumi-tail { fill: none; stroke: #73767a; stroke-width: 12; stroke-linecap: round; transform-box: view-box; transform-origin: 160px 164px; animation: sumi-tail 4.8s ease-in-out infinite; }
+.sumi-outline { fill: #b9bbbe; stroke: #343639; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+.sumi-ear { fill: none; stroke: #777a7e; stroke-width: 4; stroke-linecap: round; }
+.sumi-stripe { fill: none; stroke: #777a7e; stroke-width: 2.8; stroke-linecap: round; }
+.sumi-muzzle { fill: #e1e2e3; }
+.sumi-eyes { transform-box: fill-box; transform-origin: center; animation: sumi-blink 4.8s ease-in-out infinite; }
+.sumi-eyes ellipse { fill: #292a2d; }
+.sumi-nose { fill: #55585c; }
+.sumi-mouth, .sumi-foot, .sumi-arm, .sumi-arm-detail, .sumi-whiskers { fill: none; stroke: #343639; stroke-linecap: round; stroke-linejoin: round; }
+.sumi-mouth { stroke-width: 2.7; }
+.sumi-whiskers { stroke-width: 2.2; }
+.sumi-foot { stroke-width: 3; }
+.sumi-arm { stroke-width: 4; }
+.sumi-arm-right { transform-box: view-box; transform-origin: 165px 132px; animation: sumi-wave 4.8s ease-in-out infinite; }
+.sumi-arm-detail { stroke-width: 2; }
+.character-shadow { position: absolute; z-index: 0; bottom: 17px; left: 50%; width: 88px; height: 13px; border-radius: 50%; background: rgba(41,39,36,.14); transform: translateX(-50%); animation: sumi-shadow 7.2s ease-in-out infinite; }
+.character-spark { position: absolute; z-index: 2; color: #777a7e; font-size: 20px; }
 .character-spark-one { top: 44px; left: 23%; transform: rotate(-12deg); }
-.character-spark-two { top: 80px; right: 20%; color: #e79580; font-size: 15px; transform: rotate(10deg); }
+.character-spark-two { top: 80px; right: 20%; color: #96999c; font-size: 15px; transform: rotate(10deg); }
 .character-note { position: absolute; z-index: 2; padding: 5px 8px; border: 1px solid var(--ink); border-radius: 8px 10px 8px 10px; background: #fffefa; box-shadow: 1px 2px 0 var(--ink); font-size: 8px; font-weight: 800; }
 .character-note-one { top: 52px; right: 16%; transform: rotate(5deg); }
-.character-note-two { bottom: 59px; left: 17%; color: #dc8371; transform: rotate(-6deg); }
+.character-note-two { bottom: 59px; left: 17%; color: #5d6063; transform: rotate(-6deg); }
 .character-caption { display: flex; align-items: baseline; justify-content: center; gap: 9px; padding-top: 11px; }
 .character-caption strong { font-size: 12px; }
 .character-caption span { color: var(--muted); font-size: 9px; }
-@keyframes moko-blink { 0%, 88%, 100% { transform: scaleY(1); } 91%, 94% { transform: scaleY(.12); } }
-@keyframes moko-wave { 0%, 51%, 100% { transform: rotate(0); } 59%, 69% { transform: rotate(-12deg); } 64%, 74% { transform: rotate(8deg); } 83% { transform: rotate(-4deg); } }
-@keyframes moko-shadow { 0%, 100% { opacity: .16; transform: translateX(-50%) scaleX(1); } 50% { opacity: .09; transform: translateX(-50%) scaleX(.8); } }
+@keyframes sumi-blink { 0%, 88%, 100% { transform: scaleY(1); } 91%, 94% { transform: scaleY(.12); } }
+@keyframes sumi-wave { 0%, 58%, 100% { transform: rotate(0); } 66%, 76% { transform: rotate(-10deg); } 71%, 81% { transform: rotate(6deg); } 89% { transform: rotate(-3deg); } }
+@keyframes sumi-tail { 0%, 58%, 100% { transform: rotate(0); } 66%, 78% { transform: rotate(11deg); } 72%, 84% { transform: rotate(-8deg); } 92% { transform: rotate(3deg); } }
+@keyframes sumi-shadow { 0%, 100% { opacity: .16; transform: translateX(-50%) scaleX(1); } 50% { opacity: .09; transform: translateX(-50%) scaleX(.8); } }
 
 .controls { display: flex; align-items: center; justify-content: space-between; gap: 22px; padding: 16px 22px; border: 1px solid #e2ded6; border-radius: 16px; background: #fff; }
 .control-copy { min-width: 135px; }
@@ -281,7 +288,7 @@ footer a { color: var(--ink); font-weight: 700; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .loading-flower, .tile-sun { animation: none; }
-  .moko-eyes, .moko-arm-right, .character-shadow { animation: none; }
+  .sumi-eyes, .sumi-arm-right, .sumi-tail, .character-shadow { animation: none; }
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
 
