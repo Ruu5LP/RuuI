@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#fffefa">
-    <meta name="description" content="通知、ローディング、トグル。Poko MotionのCSSアニメーションをUI部品で試せるデモ。">
+    <meta name="description" content="ゆるいキャラクターや小さなUIが動く、Poko MotionのCSSアニメーションデモ。">
     <title>Poko Motion — UIが、ふっと笑う。</title>
     <link rel="stylesheet" href="../src/poko-motion.css">
     <link rel="stylesheet" href="./site.css">
@@ -27,8 +27,8 @@
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
           <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true">✳</span> CSS MOTION PLAYGROUND</p>
-          <h1 id="hero-title">UIが、<br><span>ふっと笑う。</span></h1>
-          <p class="hero-text">通知がぴょこん。ローディングがくるり。アイコンや小さなUIに、気持ちのいい動きをつけてみよう。</p>
+          <h1 id="hero-title">ちいさな動きで、<br><span>ふっと笑う。</span></h1>
+          <p class="hero-text">ゆるいキャラクターも、通知アイコンも。動きをつけると、画面の表情がふっとやわらぐ。</p>
           <div class="hero-actions">
             <a class="button button-dark poko-pressable" href="#presets">6つの動きをためす <span aria-hidden="true">↓</span></a>
             <span class="micro-note"><span class="note-check">✓</span> CSS / JavaScript・依存なし</span>
@@ -36,37 +36,33 @@
           <div class="hero-doodle" aria-hidden="true"><span>ちいさな動き、</span><span>おおきな気分。</span><svg viewBox="0 0 112 16"><path d="M2 12c20-10 36 5 55-3S87 2 110 8"/></svg></div>
         </div>
 
-        <div class="hero-board" aria-label="ローディングや通知など、動きのあるUIアイコン">
-          <div class="board-heading"><span><i></i> きょうのUIサンプル</span><span class="board-status">● LIVE</span></div>
-          <div class="board-grid">
-            <div class="board-tile tile-loading">
-              <span class="tile-label">LOADING...</span>
-              <svg class="loading-flower" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 8v8m0 32v8M8 32h8m32 0h8M15 15l6 6m22 22 6 6m0-34-6 6M21 43l-6 6"/><circle cx="32" cy="32" r="7"/></svg>
-              <span class="tile-caption">もうすこし...</span>
-            </div>
-            <div class="board-tile tile-toggle">
-              <span class="tile-label">通知</span>
-              <button class="mini-switch is-on" data-switch aria-label="通知を切り替える" aria-checked="true" role="switch"><span></span></button>
-              <span class="tile-caption">ON</span>
-            </div>
-            <div class="board-tile tile-progress">
-              <svg class="tile-sun" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="10"/><path d="M28 3v7m0 36v7M3 28h7m36 0h7M10.3 10.3l5 5m25.4 25.4 5 5m0-35.4-5 5m-25.4 25.4-5 5"/></svg>
-              <span class="tile-label">SYNCING</span>
-              <span class="mini-progress"><i></i></span>
-            </div>
-            <div class="board-tile tile-message">
-              <span class="message-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 10h34v25H23l-11 8v-8H7z"/><circle cx="17" cy="22" r="1.5"/><circle cx="24" cy="22" r="1.5"/><circle cx="31" cy="22" r="1.5"/></svg></span>
-              <span class="tile-label">メッセージ</span>
-              <span class="tile-caption">新着 3 件</span>
-            </div>
-            <div class="board-tile tile-success">
-              <span class="success-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m11 25 8 8 18-19"/></svg></span>
-              <span class="tile-label">保存しました</span>
-            </div>
-            <div class="board-tile tile-more" aria-hidden="true"><span>•••</span><small>more tiny things</small></div>
+        <div class="hero-board character-board" id="character-demo">
+          <div class="board-heading"><span><i></i> ちいさな なかま</span><span class="board-status">● MOKO</span></div>
+          <div class="character-scene" role="img" aria-label="オリジナルキャラクターのもこが、ゆっくり呼吸してまばたきしながら手を振る">
+            <span class="character-spark character-spark-one" aria-hidden="true">✳</span>
+            <span class="character-spark character-spark-two" aria-hidden="true">✦</span>
+            <span class="character-note character-note-one" aria-hidden="true">すぅ…</span>
+            <span class="character-note character-note-two" aria-hidden="true">ぱちっ</span>
+            <span class="character-shadow" aria-hidden="true"></span>
+            <svg class="moko-character" viewBox="0 0 220 230" aria-hidden="true">
+              <g class="moko-creature poko-float poko-loop">
+                <path class="moko-arm moko-arm-left" d="M57 132c-15-4-23 4-23 13 0 6 5 9 10 6l12-7"/>
+                <path class="moko-arm moko-arm-right" d="M163 131c15-4 23-15 20-25-2-6-8-7-12-2l-8 12"/>
+                <g class="moko-body">
+                <path class="moko-sprout" d="M108 46c-4-15-1-29 8-34 8-4 16 2 15 11-1 9-10 17-23 23Zm-4-8C93 28 82 29 77 37c8 7 18 7 27 1Z"/>
+                <path class="moko-outline" d="M58 111c-8-20 1-41 20-49 6-20 28-29 46-18 17-11 38-3 42 17 19 7 26 25 17 42 12 19 4 43-14 53-14 20-44 25-67 17-24 9-49-1-57-22-5-14 0-28 13-40Z"/>
+                <path class="moko-patch" d="M130 58c16-8 32 0 35 16 3 14-6 23-19 23-13 0-22-7-23-18-1-9 1-16 7-21Z"/>
+                <g class="moko-eyes"><ellipse cx="88" cy="116" rx="4" ry="7"/><ellipse cx="137" cy="116" rx="4" ry="7"/></g>
+                <path class="moko-mouth" d="M104 133c5 7 13 8 18 0"/>
+                <ellipse class="moko-cheek" cx="72" cy="131" rx="9" ry="4"/>
+                <ellipse class="moko-cheek" cx="153" cy="131" rx="9" ry="4"/>
+                <path class="moko-foot" d="M81 177c-2 7-8 11-14 10m70-10c2 7 8 11 14 10"/>
+                </g>
+                <path class="moko-arm-detail" d="M34 146c3 4 7 5 11 2m136-47c-4-2-8 0-10 4"/>
+              </g>
+            </svg>
           </div>
-          <span class="board-sticker sticker-a" aria-hidden="true">ぽちっ</span>
-          <span class="board-sticker sticker-b" aria-hidden="true">✦</span>
+          <div class="character-caption"><strong>もこ</strong><span>のんびり、ふりふり。</span></div>
         </div>
       </section>
 
