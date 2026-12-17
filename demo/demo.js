@@ -1,11 +1,12 @@
 import { playMotion } from "../src/index.js";
 
-for (const button of document.querySelectorAll("[data-play]")) {
-  button.addEventListener("click", () => {
-    const card = button.closest("[data-card]");
-    const sample = card && card.querySelector("[data-motion-target]");
-    if (sample) playMotion(sample, button.dataset.play);
-  });
+for (const [index, card] of document.querySelectorAll("[data-card]").entries()) {
+  const sample = card.querySelector("[data-motion-target]");
+  if (!sample) continue;
+
+  sample.style.setProperty("--poko-delay", `${index * 180}ms`);
+  sample.classList.add("poko-loop");
+  playMotion(sample, card.dataset.card);
 }
 
 for (const toggle of document.querySelectorAll("[data-switch]")) {
@@ -27,6 +28,15 @@ duration.addEventListener("input", () => {
   document.documentElement.style.setProperty("--poko-duration", duration.value + "ms");
   durationValue.value = duration.value + " ms";
   durationValue.textContent = duration.value + " ms";
+});
+
+const motionToggle = document.querySelector("#toggle-motion");
+motionToggle.addEventListener("click", () => {
+  const isPaused = motionToggle.getAttribute("aria-pressed") !== "true";
+  motionToggle.setAttribute("aria-pressed", String(isPaused));
+  document.querySelector("#top").classList.toggle("is-paused", isPaused);
+  motionToggle.querySelector("[aria-hidden]").textContent = isPaused ? "▶" : "Ⅱ";
+  motionToggle.querySelector(".pause-label").textContent = isPaused ? "再開" : "一時停止";
 });
 
 const copyButton = document.querySelector("#copy-example");
