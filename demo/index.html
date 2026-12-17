@@ -1,24 +1,24 @@
 <!doctype html>
-<html lang="en">
+<html lang="ja">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f7f5ef">
-    <meta name="description" content="A small playground for playful, accessible UI motion presets.">
-    <title>Poko Motion — tiny motions, lively interfaces</title>
+    <meta name="theme-color" content="#fffefa">
+    <meta name="description" content="通知、ローディング、トグル。Poko MotionのCSSアニメーションをUI部品で試せるデモ。">
+    <title>Poko Motion — UIが、ふっと笑う。</title>
     <link rel="stylesheet" href="../src/poko-motion.css">
     <link rel="stylesheet" href="./site.css">
     <script type="module" src="./demo.js"></script>
   </head>
   <body>
     <header class="topbar">
-      <a class="wordmark" href="#top" aria-label="Poko Motion home">
-        <span class="wordmark-mark" aria-hidden="true">p</span>
-        <span>poko motion</span>
+      <a class="wordmark" href="#top" aria-label="Poko Motion ホーム">
+        <span class="wordmark-mark" aria-hidden="true"><svg viewBox="0 0 30 30"><path d="M8 23V8h8.5a5 5 0 0 1 0 10H8"/><path d="m20 6 2 2m-6-4 .5 3"/></svg></span>
+        <span>Poko Motion</span>
       </a>
-      <nav aria-label="Main navigation">
-        <a href="#presets">Presets</a>
-        <a href="#usage">Usage</a>
+      <nav aria-label="メインナビゲーション">
+        <a href="#presets">MOTION</a>
+        <a href="#usage">使い方</a>
         <a class="github-link" href="https://github.com/Ruu5LP/poko-motion">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
@@ -26,49 +26,59 @@
     <main id="top">
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="sparkle" aria-hidden="true">✳</span> A tiny motion toolkit for the web</p>
-          <h1 id="hero-title">Give your UI<br><span>a little <em>bounce.</em></span></h1>
-          <p class="hero-text">Six warm, expressive motion presets. Drop them into buttons, cards, and tiny characters. Keep the movement; make it yours.</p>
+          <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true">✳</span> CSS MOTION PLAYGROUND</p>
+          <h1 id="hero-title">UIが、<br><span>ふっと笑う。</span></h1>
+          <p class="hero-text">通知がぴょこん。ローディングがくるり。アイコンや小さなUIに、気持ちのいい動きをつけてみよう。</p>
           <div class="hero-actions">
-            <a class="button button-dark poko-pressable" href="#presets">Explore the presets <span aria-hidden="true">↓</span></a>
-            <span class="dependency-note"><span class="note-dot"></span> Zero dependencies</span>
+            <a class="button button-dark poko-pressable" href="#presets">6つの動きをためす <span aria-hidden="true">↓</span></a>
+            <span class="micro-note"><span class="note-check">✓</span> CSS / JavaScript・依存なし</span>
           </div>
+          <div class="hero-doodle" aria-hidden="true"><span>ちいさな動き、</span><span>おおきな気分。</span><svg viewBox="0 0 112 16"><path d="M2 12c20-10 36 5 55-3S87 2 110 8"/></svg></div>
         </div>
 
-        <div class="hero-stage" aria-label="Animated sample character">
-          <div class="orbit orbit-one" aria-hidden="true"></div>
-          <div class="orbit orbit-two" aria-hidden="true"></div>
-          <span class="stage-star stage-star-one" aria-hidden="true">✳</span>
-          <span class="stage-star stage-star-two" aria-hidden="true">✦</span>
-          <span class="stage-label">little things<br>feel alive</span>
-          <svg class="bean poko-float poko-loop" viewBox="0 0 220 220" role="img" aria-label="A smiling lilac bean character">
-            <defs>
-              <linearGradient id="beanPaint" x1="0" x2="1" y1="0" y2="1">
-                <stop offset="0" stop-color="#baa8fa"/>
-                <stop offset="1" stop-color="#8e78e9"/>
-              </linearGradient>
-            </defs>
-            <path d="M109 23c48-7 83 33 86 83 4 49-19 89-68 93-50 4-93-23-96-73C28 76 58 31 109 23Z" fill="url(#beanPaint)"/>
-            <path d="M62 153c14 7 29 8 41 6" fill="none" stroke="#725dc7" stroke-linecap="round" stroke-width="6" opacity=".32"/>
-            <ellipse cx="83" cy="105" rx="6" ry="9" fill="#30264c"/>
-            <ellipse cx="143" cy="101" rx="6" ry="9" fill="#30264c"/>
-            <path d="M101 124c8 12 20 13 28 1" fill="none" stroke="#30264c" stroke-linecap="round" stroke-width="5"/>
-            <ellipse cx="65" cy="122" rx="11" ry="6" fill="#f7a1ae" opacity=".8"/>
-            <ellipse cx="158" cy="118" rx="11" ry="6" fill="#f7a1ae" opacity=".8"/>
-          </svg>
-          <div class="stage-caption"><span>meet pip</span><span>your UI's new tiny pal</span></div>
+        <div class="hero-board" aria-label="ローディングや通知など、動きのあるUIアイコン">
+          <div class="board-heading"><span><i></i> きょうのUIサンプル</span><span class="board-status">● LIVE</span></div>
+          <div class="board-grid">
+            <div class="board-tile tile-loading">
+              <span class="tile-label">LOADING...</span>
+              <svg class="loading-flower" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 8v8m0 32v8M8 32h8m32 0h8M15 15l6 6m22 22 6 6m0-34-6 6M21 43l-6 6"/><circle cx="32" cy="32" r="7"/></svg>
+              <span class="tile-caption">もうすこし...</span>
+            </div>
+            <div class="board-tile tile-toggle">
+              <span class="tile-label">通知</span>
+              <button class="mini-switch is-on" data-switch aria-label="通知を切り替える" aria-checked="true" role="switch"><span></span></button>
+              <span class="tile-caption">ON</span>
+            </div>
+            <div class="board-tile tile-progress">
+              <svg class="tile-sun" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="10"/><path d="M28 3v7m0 36v7M3 28h7m36 0h7M10.3 10.3l5 5m25.4 25.4 5 5m0-35.4-5 5m-25.4 25.4-5 5"/></svg>
+              <span class="tile-label">SYNCING</span>
+              <span class="mini-progress"><i></i></span>
+            </div>
+            <div class="board-tile tile-message">
+              <span class="message-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 10h34v25H23l-11 8v-8H7z"/><circle cx="17" cy="22" r="1.5"/><circle cx="24" cy="22" r="1.5"/><circle cx="31" cy="22" r="1.5"/></svg></span>
+              <span class="tile-label">メッセージ</span>
+              <span class="tile-caption">新着 3 件</span>
+            </div>
+            <div class="board-tile tile-success">
+              <span class="success-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m11 25 8 8 18-19"/></svg></span>
+              <span class="tile-label">保存しました</span>
+            </div>
+            <div class="board-tile tile-more" aria-hidden="true"><span>•••</span><small>more tiny things</small></div>
+          </div>
+          <span class="board-sticker sticker-a" aria-hidden="true">ぽちっ</span>
+          <span class="board-sticker sticker-b" aria-hidden="true">✦</span>
         </div>
       </section>
 
-      <section class="controls" aria-label="Motion controls">
-        <div>
-          <span class="control-title">Try the timing</span>
-          <span class="control-caption">Change every card at once</span>
+      <section class="controls" aria-label="アニメーション速度の調整">
+        <div class="control-copy">
+          <span class="control-title">動きのテンポ</span>
+          <span class="control-caption">ゆっくりも、すばやくも。</span>
         </div>
         <label class="slider-wrap" for="duration">
-          <span>Snappy</span>
-          <input id="duration" type="range" min="280" max="1100" step="20" value="560" aria-label="Animation duration">
-          <span>Dreamy</span>
+          <span>せっかち</span>
+          <input id="duration" type="range" min="280" max="1100" step="20" value="560" aria-label="アニメーションの長さ">
+          <span>のんびり</span>
         </label>
         <output id="duration-value" for="duration">560 ms</output>
       </section>
@@ -76,80 +86,117 @@
       <section class="presets-section" id="presets" aria-labelledby="presets-title">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">Pick a feeling</p>
-            <h2 id="presets-title">Six tiny ways to say hello.</h2>
+            <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true">✎</span> UIの中で、どう動く？</p>
+            <h2 id="presets-title">アイコンといっしょに、<span>6つの動き。</span></h2>
           </div>
-          <p>Tap a card to replay it.<br>Each motion has its own personality.</p>
+          <p class="section-aside">↻ を押すと、もう一度。<br>UIをクリックしても動くよ。</p>
         </div>
 
         <div class="preset-grid">
           <article class="preset-card poko-liftable" data-card="pop">
-            <div class="card-top"><span class="preset-number">01</span><span class="preset-tag tag-lilac">appear</span></div>
-            <div class="demo-space space-lilac"><div class="shape shape-pop" aria-hidden="true"></div></div>
-            <div class="card-bottom"><div><h3>Pop</h3><p>A soft entrance with a tiny overshoot.</p></div><button class="replay-button poko-pressable" data-play="pop" aria-label="Play Pop animation">↻</button></div>
+            <div class="card-top"><span class="preset-number">01</span><span class="preset-tag tag-peach">TOAST</span></div>
+            <button class="sample-stage stage-peach" data-play="pop" aria-label="通知をPopで表示">
+              <span class="onomatopoeia">ぽんっ</span>
+              <span class="toast-ui" data-motion-target>
+                <span class="toast-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m11 25 8 8 18-19"/></svg></span>
+                <span><strong>保存しました</strong><small>変更を反映しました</small></span>
+                <span class="toast-close" aria-hidden="true">×</span>
+              </span>
+            </button>
+            <div class="card-bottom"><div><h3>Pop <span>ぽんっ</span></h3><p>小さなお知らせを、軽やかに。</p></div><button class="replay-button poko-pressable" data-play="pop" aria-label="Popを再生">↻</button></div>
           </article>
 
           <article class="preset-card poko-liftable" data-card="bounce">
-            <div class="card-top"><span class="preset-number">02</span><span class="preset-tag tag-orange">delight</span></div>
-            <div class="demo-space space-peach"><div class="shape shape-bounce" aria-hidden="true"></div></div>
-            <div class="card-bottom"><div><h3>Bounce</h3><p>A buoyant landing that settles in.</p></div><button class="replay-button poko-pressable" data-play="bounce" aria-label="Play Bounce animation">↻</button></div>
+            <div class="card-top"><span class="preset-number">02</span><span class="preset-tag tag-yellow">REACTION</span></div>
+            <button class="sample-stage stage-yellow" data-play="bounce" aria-label="リアクションをBounceで表示">
+              <span class="onomatopoeia">ぴょん！</span>
+              <span class="reaction-ui" data-motion-target>
+                <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 53 11 33C-1 20 16 4 29 17l3 4 4-4C49 4 65 20 53 33L32 53Z"/></svg>
+                <span class="reaction-count">12</span>
+              </span>
+            </button>
+            <div class="card-bottom"><div><h3>Bounce <span>ぴょん！</span></h3><p>リアクションに、よろこびをひと跳ね。</p></div><button class="replay-button poko-pressable" data-play="bounce" aria-label="Bounceを再生">↻</button></div>
           </article>
 
           <article class="preset-card poko-liftable" data-card="jelly">
-            <div class="card-top"><span class="preset-number">03</span><span class="preset-tag tag-green">react</span></div>
-            <div class="demo-space space-mint"><div class="shape shape-jelly" aria-hidden="true"></div></div>
-            <div class="card-bottom"><div><h3>Jelly</h3><p>A quick squash and stretch.</p></div><button class="replay-button poko-pressable" data-play="jelly" aria-label="Play Jelly animation">↻</button></div>
+            <div class="card-top"><span class="preset-number">03</span><span class="preset-tag tag-green">TOGGLE</span></div>
+            <div class="sample-stage stage-green">
+              <span class="onomatopoeia">ぷるるん</span>
+              <div class="toggle-ui">
+                <div><strong>おやすみモード</strong><small>通知を静かにします</small></div>
+                <button class="big-switch poko-pressable" data-switch data-motion-target aria-label="おやすみモードを切り替える" aria-checked="false" role="switch"><span></span></button>
+              </div>
+            </div>
+            <div class="card-bottom"><div><h3>Jelly <span>ぷるるん</span></h3><p>スイッチがやわらかく反応。</p></div><button class="replay-button poko-pressable" data-play="jelly" aria-label="Jellyを再生">↻</button></div>
           </article>
 
           <article class="preset-card poko-liftable" data-card="wiggle">
-            <div class="card-top"><span class="preset-number">04</span><span class="preset-tag tag-blue">nudge</span></div>
-            <div class="demo-space space-blue"><div class="shape shape-wiggle" aria-hidden="true"></div></div>
-            <div class="card-bottom"><div><h3>Wiggle</h3><p>A friendly nudge for a small detail.</p></div><button class="replay-button poko-pressable" data-play="wiggle" aria-label="Play Wiggle animation">↻</button></div>
+            <div class="card-top"><span class="preset-number">04</span><span class="preset-tag tag-blue">ALERT</span></div>
+            <button class="sample-stage stage-blue" data-play="wiggle" aria-label="通知アイコンをWiggleで表示">
+              <span class="onomatopoeia">ゆらっ</span>
+              <span class="bell-ui" data-motion-target>
+                <svg viewBox="0 0 72 72" aria-hidden="true"><path d="M19 49h34l-5-7V29a12 12 0 0 0-24 0v13l-5 7Z"/><path d="M30 55a7 7 0 0 0 12 0"/></svg>
+                <i class="bell-dot"></i>
+              </span>
+            </button>
+            <div class="card-bottom"><div><h3>Wiggle <span>ゆらっ</span></h3><p>見逃したくない合図を、ちょこんと。</p></div><button class="replay-button poko-pressable" data-play="wiggle" aria-label="Wiggleを再生">↻</button></div>
           </article>
 
           <article class="preset-card poko-liftable" data-card="float">
-            <div class="card-top"><span class="preset-number">05</span><span class="preset-tag tag-sun">idle</span></div>
-            <div class="demo-space space-yellow"><div class="shape shape-float poko-float poko-loop" aria-hidden="true"></div></div>
-            <div class="card-bottom"><div><h3>Float</h3><p>A slow, quiet loop for idle moments.</p></div><button class="replay-button poko-pressable" data-play="float" aria-label="Play Float animation">↻</button></div>
+            <div class="card-top"><span class="preset-number">05</span><span class="preset-tag tag-lilac">TOOLTIP</span></div>
+            <button class="sample-stage stage-lilac" data-play="float" aria-label="ヘルプの吹き出しをFloatで表示">
+              <span class="onomatopoeia">ふわ〜</span>
+              <span class="tooltip-ui" data-motion-target>
+                <span class="info-mark">i</span>
+                <span class="tooltip-bubble">ここを押すと<br>ヒントが見られるよ <i></i></span>
+              </span>
+            </button>
+            <div class="card-bottom"><div><h3>Float <span>ふわ〜</span></h3><p>ヒントや待ち時間に、やさしい浮遊感。</p></div><button class="replay-button poko-pressable" data-play="float" aria-label="Floatを再生">↻</button></div>
           </article>
 
           <article class="preset-card poko-liftable" data-card="rise">
-            <div class="card-top"><span class="preset-number">06</span><span class="preset-tag tag-rose">enter</span></div>
-            <div class="demo-space space-rose"><div class="shape shape-rise" aria-hidden="true"></div></div>
-            <div class="card-bottom"><div><h3>Rise</h3><p>A little lift for fresh content.</p></div><button class="replay-button poko-pressable" data-play="rise" aria-label="Play Rise animation">↻</button></div>
+            <div class="card-top"><span class="preset-number">06</span><span class="preset-tag tag-rose">UPLOAD</span></div>
+            <button class="sample-stage stage-rose" data-play="rise" aria-label="アップロード完了をRiseで表示">
+              <span class="onomatopoeia">すっ</span>
+              <span class="upload-ui" data-motion-target>
+                <span class="upload-icon"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M28 37V9m-11 11L28 9l11 11"/><path d="M12 33v12h32V33"/></svg></span>
+                <span><strong>アップロード完了</strong><small>画像 01.png ・ 100%</small></span>
+              </span>
+            </button>
+            <div class="card-bottom"><div><h3>Rise <span>すっ</span></h3><p>新しい内容を、すっと見せる。</p></div><button class="replay-button poko-pressable" data-play="rise" aria-label="Riseを再生">↻</button></div>
           </article>
         </div>
       </section>
 
       <section class="usage-section" id="usage" aria-labelledby="usage-title">
         <div class="usage-copy">
-          <p class="eyebrow">Easy to make your own</p>
-          <h2 id="usage-title">Two lines.<br>More personality.</h2>
-          <p>Use a class for a one-off entrance, or call the tiny helper when an interaction needs to play again.</p>
-          <span class="usage-note"><span aria-hidden="true">✓</span> Respects reduced motion</span>
-          <span class="usage-note"><span aria-hidden="true">✓</span> Fine-tune timing with CSS variables</span>
+          <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true">♡</span> あなたのUIにも</p>
+          <h2 id="usage-title">クラスを付けて、<br><span>動きをひとつ。</span></h2>
+          <p>CSSだけでも、クリックに合わせても。動きを控えたい人には、ちゃんと静かなまま。</p>
+          <span class="usage-note"><span aria-hidden="true">✓</span> prefers-reduced-motion に対応</span>
+          <span class="usage-note"><span aria-hidden="true">✓</span> CSS変数でテンポを調整</span>
         </div>
-        <div class="code-card" aria-label="Example code">
-          <div class="code-header"><span class="code-dots"><i></i><i></i><i></i></span><span>your-component.js</span><button class="copy-button" id="copy-example">Copy</button></div>
+        <div class="code-card" aria-label="使用例">
+          <div class="code-header"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>your-component.js</span><button class="copy-button" id="copy-example">コピー</button></div>
           <pre><code><span class="code-purple">import</span> { playMotion } <span class="code-purple">from</span> <span class="code-green">"poko-motion"</span>;
 <span class="code-purple">import</span> <span class="code-green">"poko-motion/poko-motion.css"</span>;
 
-<span class="code-muted">// Add a playful response to an interaction.</span>
+<span class="code-muted">// 通知アイコンに、ちいさく反応してもらう。</span>
 button.<span class="code-blue">addEventListener</span>(<span class="code-green">"click"</span>, () =&gt; {
-  <span class="code-blue">playMotion</span>(badge, <span class="code-green">"jelly"</span>);
+  <span class="code-blue">playMotion</span>(notice, <span class="code-green">"wiggle"</span>);
 });</code></pre>
           <p class="copy-status" id="copy-status" aria-live="polite"></p>
         </div>
       </section>
 
-      <section class="closing-note" aria-label="A note about the project">
+      <section class="closing-note" aria-label="Poko Motionについて">
         <span aria-hidden="true">✳</span>
-        <p>Small motions can make a screen feel considered.<br><strong>Use the ones that help your interface speak.</strong></p>
+        <p>動きは小さくても、<br><strong>UIの「好き」は、ちゃんと伝わる。</strong></p>
         <span aria-hidden="true">✳</span>
       </section>
     </main>
 
-    <footer><span>© 2026 Poko Motion</span><span>Made for playful interfaces <span aria-hidden="true">✳</span></span><a href="https://github.com/Ruu5LP/poko-motion">Open source · MIT</a></footer>
+    <footer><span>© 2026 Poko Motion</span><span>UIに、ちいさな遊び心を <span aria-hidden="true">♡</span></span><a href="https://github.com/Ruu5LP/poko-motion">Open source · MIT</a></footer>
   </body>
 </html>
 

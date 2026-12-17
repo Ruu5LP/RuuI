@@ -3,8 +3,20 @@ import { playMotion } from "../src/index.js";
 for (const button of document.querySelectorAll("[data-play]")) {
   button.addEventListener("click", () => {
     const card = button.closest("[data-card]");
-    const sample = card && card.querySelector(".shape");
+    const sample = card && card.querySelector("[data-motion-target]");
     if (sample) playMotion(sample, button.dataset.play);
+  });
+}
+
+for (const toggle of document.querySelectorAll("[data-switch]")) {
+  toggle.addEventListener("click", () => {
+    const isOn = toggle.classList.toggle("is-on");
+    toggle.setAttribute("aria-checked", String(isOn));
+
+    const stateLabel = toggle.closest(".tile-toggle")?.querySelector(".tile-caption");
+    if (stateLabel) stateLabel.textContent = isOn ? "ON" : "OFF";
+
+    if (toggle.matches(".big-switch")) playMotion(toggle, "jelly");
   });
 }
 
@@ -21,8 +33,9 @@ const copyButton = document.querySelector("#copy-example");
 const copyStatus = document.querySelector("#copy-status");
 const example = 'import { playMotion } from "poko-motion";\n' +
   'import "poko-motion/poko-motion.css";\n\n' +
+  '// Add a little wiggle to a notification icon.\n' +
   'button.addEventListener("click", () => {\n' +
-  '  playMotion(badge, "jelly");\n' +
+  '  playMotion(notice, "wiggle");\n' +
   '});';
 
 copyButton.addEventListener("click", async () => {
