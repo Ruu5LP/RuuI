@@ -2,31 +2,71 @@
 <html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RuuI.</title>
 <style>
-body{margin:0;color:#535358;font:600 13px system-ui,sans-serif;text-align:center}
-nav,footer{display:flex;align-items:center;gap:18px;padding:20px 4%}
-b{font:italic 900 26px Georgia;letter-spacing:-2px;margin-right:auto}
+*{box-sizing:border-box}
+body{margin:auto;width:min(1060px,90%);color:#404043;font:500 13px system-ui,sans-serif;background-color:#fcfcfa;background-image:linear-gradient(#5454540a 1px,transparent 1px),linear-gradient(90deg,#5454540a 1px,transparent 1px);background-size:22px 22px}
+nav,header,article{display:flex;align-items:center;gap:24px}
+nav{padding:24px 0;border-bottom:1px solid #bababa;font-size:12px;font-weight:600}
 a,button{color:inherit;text-decoration:none;font:inherit;cursor:pointer}
-button{background:#555559;color:white;border:0;border-radius:30px;padding:8px 16px}
-h1{font-size:clamp(30px,5vw,44px);letter-spacing:.08em;margin:7px 0 42px}
-small{letter-spacing:.24em;color:#89898d}
-main{max-width:900px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:44px 38px;padding:0 5%}
-article{box-shadow:0 3px 16px #25253012;border:1px solid #eeeef0;border-radius:21px;padding:6%;aspect-ratio:1;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between}
-section{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-canvas{width:100%;border-radius:11%;display:block;aspect-ratio:5/4}
-h2{font:italic bold 21px Georgia;margin:0;letter-spacing:-.6px}
-p{margin:0;color:#79797e;letter-spacing:.15em;font-size:12px}
-footer{justify-content:center;margin:35px}
-@media(max-width:720px){main{grid-template-columns:1fr;max-width:440px}nav{font-size:11px;gap:12px}h2{font-size:17px}}
-main{display:block;max-width:980px}
-article{display:grid;grid-template-columns:1fr auto;align-items:center;aspect-ratio:auto;box-shadow:none;border:0;border-top:1px solid #ddd;border-radius:0;padding:18px 0 30px;gap:15px;text-align:left}
-section{grid-area:2/1/3/3;grid-template-columns:repeat(4,1fr);gap:14px}
-canvas{border-radius:22px}
-canvas:nth-child(even){border-radius:48% 48% 22px 22px}
-@media(max-width:720px){main{max-width:470px}section{grid-template-columns:repeat(2,1fr);gap:10px}}
+a:hover{text-decoration:underline}
+button{background:#424245;color:white;border:0;border-radius:30px;padding:9px 17px}
+h1{margin:0 auto 0 0;width:105px;transform:rotate(-6deg)}
+svg{display:block;width:100%;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+header{justify-content:space-between;padding:38px 0 32px}
+small,figcaption,em,footer{font:12px 'Courier New',monospace;letter-spacing:.06em;color:#737376}
+header strong{display:block;font:normal clamp(32px,5vw,58px)/1.2 Georgia,serif;letter-spacing:-.05em;margin-top:5px}
+header svg{width:215px;margin-right:4%;stroke-width:2}
+article{flex-wrap:wrap;gap:12px;margin-bottom:38px;border-top:1px solid #aaa;padding-top:16px}
+em{border:1px solid #888;border-radius:50%;padding:5px 11px;transform:rotate(-7deg);color:#474747}
+h2{font:italic bold 23px Georgia;margin:0}
+p{margin:0 0 0 auto;font-size:11px;letter-spacing:.13em;color:#747474}
+section{order:1}
+section{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:9px}
+figure{margin:0;padding:9px 9px 12px;background:white;box-shadow:0 2px 4px #0001;border:1px solid #e3e3df;position:relative}
+figure:nth-child(2){transform:rotate(-.7deg)}
+figure:nth-child(4){transform:rotate(.6deg)}
+figure:nth-child(even):before{content:'';position:absolute;width:32%;height:16px;top:-8px;left:34%;background:#deded788;transform:rotate(-4deg)}
+canvas{display:block;width:100%;aspect-ratio:5/4;border-radius:3px}
+figcaption{display:flex;align-items:center;gap:10px;padding:12px 3px 0;font-size:11px}
+figcaption span{font:600 12px system-ui;color:#525257}
+footer{text-align:center;padding:0 0 42px}
+@media(max-width:760px){
+ body{width:92%}nav{gap:12px;font-size:11px}h1{width:74px}button{padding:8px 10px}
+ header{gap:0;padding:28px 0}header svg{width:30%;margin:0}header strong{font-size:6.6vw}
+ section{grid-template-columns:repeat(2,1fr);gap:19px 10px}figure{padding:6px}
+ figcaption{gap:5px;font-size:9px;letter-spacing:0;padding:9px 0 3px}figcaption span{font-size:10px}
+}
+aside{display:flex;align-items:center;gap:6px;transform:rotate(-3deg);color:#66666b;font:italic 20px 'Segoe Print','Bradley Hand',cursive}
+aside svg{width:47px;stroke-width:1.6}
+.copy{display:flex;align-items:center;gap:4px;margin-left:auto;padding:6px;background:none;color:#67676c;border:1px solid #ddd;border-radius:6px;font:600 10px monospace}
+.copy svg{width:13px;stroke-width:1.6}
+.copy:hover,.copy:focus-visible{background:#434346;color:white}
+figcaption{gap:6px;flex-wrap:wrap}
+output{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#414145;color:white;padding:12px 18px;border-radius:9px;width:max-content;max-width:92vw;z-index:2}
+output:empty{display:none}
+dialog{width:min(460px,90vw);border:1px solid #ccc;border-radius:12px}
+textarea{width:100%;height:145px;margin:12px 0}
+@media(max-width:940px){figcaption{gap:4px}.copy{padding:5px}figcaption span{font-size:10px}}
+@media(max-width:540px){aside{font-size:15px;margin-left:auto}aside svg{width:28px}article{gap:6px}article p{display:none}figcaption{display:grid;grid-template-columns:1fr auto}.copy{grid-column:2;grid-row:1/3;padding:7px 4px}}
 </style>
-<nav style="justify-content:flex-end"><a href="presets.html">UIプリセット</a><a href="https://github.com/Ruu5LP/RuuI">GitHub ↗</a><button>Ⅱ 一時停止</button></nav>
-<h1>RuuI.</h1>
+<nav>
+<h1 aria-label="RuuI."><svg viewBox="0 0 125 48" stroke-width="3.6">
+<path d="M6 17C15 4 54 1 42 15Q36 22 17 23Q29 24 40 41M26 8L10 38M41 23C29 44 47 38 54 23C46 45 61 32 65 23C54 45 71 37 77 23C70 44 85 32 90 27M88 12L113 10M102 11L91 36M80 38L107 35"/>
+<circle cx="116" cy="35" r="2" fill="currentColor"/></svg></h1>
+<a href="presets.html">UIプリセット</a><a href="https://github.com/Ruu5LP/RuuI">GitHub ↗</a><button>Ⅱ 一時停止</button></nav>
+<header><div><small>VOL. 01　 /　16 LOOPS</small><strong>UI Motion Notebook</strong></div>
+<svg viewBox="0 0 220 94" aria-hidden="true">
+<path d="M3 80Q101 76 212 80M15 85L85 84M165 85L194 84"/>
+<path fill="#727275" d="M64 77C45 75 48 62 53 50C60 13 102 16 107 52Q123 80 94 77Z"/>
+<path fill="white" stroke="none" d="M64 76Q78 47 96 76Z"/>
+<path stroke="white" stroke-width="4" d="M71 46v4m17-4v4m-11 5h4"/>
+<path fill="white" d="M131 58Q128 7 155 10Q180 11 177 53Q176 62 166 55Q161 51 156 58Q151 63 144 56Q140 54 131 58Z"/>
+<path stroke-width="4" d="M146 31v4m15-5v4"/>
+<path d="M118 31l-8-7m14-2-2-10m59 54q20-2 20-25l-6 6m6-6 5 8M27 37v14m-6-7h12M182 8v10m-5-5h10"/>
+</svg></header>
 <main></main>
+<output role="status"></output>
+<dialog><form method="dialog">CSSを選択してコピーしてください<textarea readonly aria-label="作品のCSS"></textarea><button>閉じる</button></form></dialog>
+<footer>—　RuuI.　 /　01　—</footer>
 <script>
 const tau=Math.PI*2, sin=Math.sin,cos=Math.cos
 const ink='#77777d',light='#ababaf',fog='#d9d9dd',white='#fff'
@@ -211,27 +251,91 @@ const scenes=[
  }
 ]
 const labels=['音量スライダー','チェック','切り替え','音量','通知','入力中','検索','スワイプ削除','進捗バー','ダウンロード','ページ送り','音声再生','受信トレイ','スイッチ','読み込み中','スライドパネル']
+const periods=[4200,4500,5400,3700,4100,2400,2750,4600,3350,4100,3700,4300,3700,2800,3200,4200]
+const papers=['#f1f1f2','#ededee','#f4f4f5','#e9e9eb']
+const notes=['slide to 100%','hello, ghost!','almost there…','nap time…']
 const canvases=[]
+// Export one loop as an embedded 8 × 8 sprite sheet. No runtime JS needed.
+function sceneCSS(i){
+ const sheet=document.createElement('canvas')
+ sheet.width=320*8;sheet.height=256*8
+ const previous=c,phase=t
+ try{
+  c=sheet.getContext('2d')
+  for(let k=0;k<64;k++){
+   c.save()
+   c.setTransform(1.6,0,0,1.6,k%8*320,Math.floor(k/8)*256)
+   c.lineCap='round'
+   c.beginPath();c.rect(0,0,200,160);c.clip()
+   box(0,0,200,160,0,papers[i%4])
+   t=k/64;scenes[i]();c.restore()
+  }
+ }finally{c=previous;t=phase}
+ const id='ruui-'+String(i+1).padStart(3,'0')
+ const image=sheet.toDataURL('image/webp',.94)
+ return `/* ${labels[i]} · <div class="${id}"></div> */
+.${id} {
+  display: block;
+  width: min(100%, 320px);
+  aspect-ratio: 5 / 4;
+  background: url("${image}") 0 0 / 800% 800% no-repeat;
+  animation: ${id}-x ${periods[i]/8}ms steps(8) infinite,
+             ${id}-y ${periods[i]}ms steps(8) infinite;
+}
+@keyframes ${id}-x { to { background-position-x: 114.285714%; } }
+@keyframes ${id}-y { to { background-position-y: 114.285714%; } }
+@media (prefers-reduced-motion: reduce) {
+  .${id} { animation: none; }
+}`
+}
+let noticeTimer
+async function copyScene(i){
+ const css=sceneCSS(i)
+ try{
+  await navigator.clipboard.writeText(css)
+  const notice=document.querySelector('output')
+  notice.textContent='CSSをコピーしました　'+css.match(/<div.*div>/)[0]
+  clearTimeout(noticeTimer)
+  noticeTimer=setTimeout(()=>notice.textContent='',5000)
+ }catch{
+  const dialog=document.querySelector('dialog'),field=dialog.querySelector('textarea')
+  field.value=css;dialog.showModal();field.focus();field.select()
+ }
+}
 for(const [i,name] of ['Controls','Messages','Playback','Click!'].entries()){
  const card=document.createElement('article')
- card.innerHTML='<h2>'+name+'</h2><section></section><p>0'+(i+1)+'　'+['指先の操作','やりとり','進みぐあい','画面のなか'][i]+'</p>'
+ card.innerHTML='<em>0'+(i+1)+'</em><h2>'+name+'</h2><section></section><p>'+['指先の操作','やりとり','進みぐあい','画面のなか'][i]+'</p>'
+ const memo=document.createElement('aside')
+ memo.innerHTML='<svg viewBox="0 0 50 30" aria-hidden="true"><path d="M47 5Q20 1 5 26M6 15L4 27L17 23"/></svg>'+notes[i]
+ card.querySelector('h2').after(memo)
  document.querySelector('main').append(card)
  for(let j=0;j<4;j++){
  const el=document.createElement('canvas')
  el.width=600;el.height=480;el.setAttribute('aria-label',labels[canvases.length])
- card.querySelector('section').append(el)
+ const figure=document.createElement('figure')
+ const caption=document.createElement('figcaption')
+ caption.innerHTML='No.'+String(canvases.length+1).padStart(3,'0')+'<span>'+labels[canvases.length]+'</span>'
+ const index=canvases.length
+ const copy=document.createElement('button')
+ copy.className='copy'
+ copy.title=copy.ariaLabel=labels[index]+'のCSSをコピー（画像埋め込み）'
+ copy.innerHTML='<svg viewBox="0 0 18 18" aria-hidden="true"><rect x="6" y="6" width="10" height="10" rx="2"/><path d="M3 12H2V2H12V3"/></svg>CSS'
+ copy.onclick=()=>copyScene(index)
+ caption.append(copy)
+ figure.append(el,caption)
+ card.querySelector('section').append(figure)
  canvases.push(el)
  }
 }
-const button=document.querySelector('button')
+const button=document.querySelector('nav button')
 let frame,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,elapsed=1350,last=performance.now()
 function render(now){
  if(!paused)elapsed+=now-last
  last=now
  canvases.forEach((el,i)=>{
  c=el.getContext('2d');c.setTransform(3,0,0,3,0,0);c.lineCap='round'
- box(0,0,200,160,0,['#f1f1f2','#ededee','#f4f4f5','#e9e9eb'][i%4])
- t=(elapsed/[4200,4500,5400,3700,4100,2400,2750,4600,3350,4100,3700,4300,3700,2800,3200,4200][i]+i*.137)%1
+ box(0,0,200,160,0,papers[i%4])
+ t=(elapsed/periods[i]+i*.137)%1
  c.save();scenes[i]();c.restore()
  })
  if(!paused)frame=requestAnimationFrame(render)
