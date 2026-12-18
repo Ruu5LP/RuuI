@@ -18,7 +18,7 @@ Import the stylesheet once, then add a preset class:
 
 Available presets: `poko-pop`, `poko-bounce`, `poko-jelly`, `poko-wiggle`, `poko-float`, `poko-rise`, `poko-hop`, `poko-walk`, `poko-roll`, `poko-stretch`, `poko-breathe`, `poko-peek`, `poko-shiver`, `poko-swish`, `poko-blink`, and `poko-pulse`. Add `poko-loop` to repeat a motion, or use `poko-pressable` and `poko-liftable` for small interaction responses.
 
-The demo also shows twelve looping motions for the original gray cat Sumi.
+The demo features eight original gray cats in twelve looping group scenes.
 
 ## Replay a motion
 
@@ -77,7 +77,7 @@ GitHubリポジトリから直接インストールできます。
 
 プリセットは `poko-pop`、`poko-bounce`、`poko-jelly`、`poko-wiggle`、`poko-float`、`poko-rise`、`poko-hop`、`poko-walk`、`poko-roll`、`poko-stretch`、`poko-breathe`、`poko-peek`、`poko-shiver`、`poko-swish`、`poko-blink`、`poko-pulse` です。`poko-loop` を追加すると繰り返し再生します。小さな操作反応には `poko-pressable` と `poko-liftable` を使えます。
 
-デモでは、オリジナルの灰色猫「すみ」の12パターンがループ再生します。
+デモでは、体型や耳、しっぽが異なる8匹の灰色猫が12の小場面でループします。
 
 ### 操作後に再生する
 
