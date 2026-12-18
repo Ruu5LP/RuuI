@@ -103,8 +103,9 @@ h1 span::after { position: absolute; z-index: -1; right: -5px; bottom: 5px; left
 .cat-motion-card { min-width: 0; padding: 10px; border: 1px solid #ececeb; border-radius: 18px; background: #fff; box-shadow: 0 3px 16px rgba(24,24,24,.06); transition: transform 180ms ease, box-shadow 180ms ease; }
 .cat-motion-card:hover { transform: translateY(-3px); box-shadow: 0 7px 20px rgba(24,24,24,.1); }
 .cat-motion-stage { display: grid; height: 155px; place-items: center; overflow: hidden; border-radius: 12px; background: #f5f5f4; }
-.cat-motion-art { width: 152px; max-width: 78%; overflow: visible; --poko-float-duration: calc(var(--poko-duration, 560ms) + var(--poko-duration, 560ms)); --poko-roll-duration: calc(var(--poko-duration, 560ms) + var(--poko-duration, 560ms)); }
-.cat-motion-art .sumi-tail { transform-box: view-box; transform-origin: 164px 148px; }
+.cat-motion-art { width: 100%; height: 100%; max-width: 100%; overflow: visible; --poko-float-duration: calc(var(--poko-duration, 560ms) + var(--poko-duration, 560ms)); --poko-roll-duration: calc(var(--poko-duration, 560ms) + var(--poko-duration, 560ms)); }
+.cat-motion-cat { transform-box: fill-box; transform-origin: center; }
+.cat-motion-cat .sumi-tail { transform-box: fill-box; transform-origin: left center; }
 .cat-motion-art .sumi-body { fill: #85878a; }
 .cat-motion-art .sumi-ear-inner { fill: #a9aaac; }
 .cat-motion-art .sumi-eyes { fill: #f7f7f5; transform-box: fill-box; transform-origin: center; }
@@ -269,7 +270,7 @@ footer a { color: var(--ink); font-weight: 700; }
   .cat-motion-grid { gap: 10px; }
   .cat-motion-card { padding: 8px; }
   .cat-motion-stage { height: 128px; }
-  .cat-motion-art { width: 128px; }
+  .cat-motion-art { width: 100%; }
   .cat-motion-caption { padding: 9px 2px 2px; }
   .cat-motion-caption strong { font-size: 10px; }
   .cat-motion-caption span { font-size: 6px; }
