@@ -4,7 +4,17 @@ export const presets = Object.freeze([
   "jelly",
   "wiggle",
   "float",
-  "rise"
+  "rise",
+  "hop",
+  "walk",
+  "roll",
+  "stretch",
+  "breathe",
+  "peek",
+  "shiver",
+  "swish",
+  "blink",
+  "pulse"
 ]);
 
 const presetClasses = presets.map((preset) => "poko-" + preset);

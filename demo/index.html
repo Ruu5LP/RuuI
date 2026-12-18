@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja">
+<html lang="ja" style="--poko-duration:1800ms">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,13 +11,22 @@
     <script type="module" src="./demo.js"></script>
   </head>
   <body>
+    <svg class="sumi-definitions" aria-hidden="true" focusable="false">
+      <defs>
+        <path id="sumi-shape-tail" d="M164 148c11 8 23 7 28 1 4-5 2-10-3-13"/>
+        <path id="sumi-shape-body" d="M53 105c-7-5-10-12-6-19l8-14c2-4 6-5 10-2l14 13c9-4 19-6 31-6s22 2 31 6l14-13c4-3 8-2 10 2l8 14c4 7 1 14-6 19 9 7 14 16 14 27 0 20-24 33-71 33s-71-13-71-33c0-11 5-20 14-27Z"/>
+        <path id="sumi-shape-ears" d="m59 76 13 11c-5 0-9-1-15-4zm102 0-13 11c5 0 9-1 15-4z"/>
+        <g id="sumi-shape-eyes"><ellipse cx="89" cy="118" rx="3.5" ry="5.5"/><ellipse cx="131" cy="118" rx="3.5" ry="5.5"/></g>
+        <g id="sumi-shape-face"><path d="M107 127q3-3 6 0l-3 3z" fill="#626467"/><path d="M110 130v3m0 0c-2 3-5 3-7 1m7-1c2 3 5 3 7 1" fill="none" stroke="#f1f1ef" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+      </defs>
+    </svg>
     <header class="topbar">
       <a class="wordmark" href="#top" aria-label="Poko Motion ホーム">
         <span class="wordmark-mark" aria-hidden="true"><svg viewBox="0 0 30 30"><path d="M8 23V8h8.5a5 5 0 0 1 0 10H8"/><path d="m20 6 2 2m-6-4 .5 3"/></svg></span>
         <span>Poko Motion</span>
       </a>
       <nav aria-label="メインナビゲーション">
-        <a href="#presets">MOTION</a>
+        <a href="#character-motions">MOTION</a>
         <a href="#usage">使い方</a>
         <a class="github-link" href="https://github.com/Ruu5LP/poko-motion">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
@@ -30,7 +39,7 @@
           <h1 id="hero-title">ちいさな動きで、<br><span>ふっと笑う。</span></h1>
           <p class="hero-text">ゆるいキャラクターも、通知アイコンも。動きをつけると、画面の表情がふっとやわらぐ。</p>
           <div class="hero-actions">
-            <a class="button button-dark poko-pressable" href="#presets">6つの動きをためす <span aria-hidden="true">↓</span></a>
+            <a class="button button-dark poko-pressable" href="#character-motions">すみの動きを見る <span aria-hidden="true">↓</span></a>
             <span class="micro-note"><span class="note-check">✓</span> CSS / JavaScript・依存なし</span>
           </div>
           <div class="hero-doodle" aria-hidden="true"><span>ちいさな動き、</span><span>おおきな気分。</span><svg viewBox="0 0 112 16"><path d="M2 12c20-10 36 5 55-3S87 2 110 8"/></svg></div>
@@ -42,12 +51,11 @@
             <span class="character-shadow" aria-hidden="true"></span>
             <svg class="sumi-character" viewBox="0 0 220 230" aria-hidden="true">
               <g class="sumi-creature poko-float poko-loop">
-                <path class="sumi-tail" d="M164 148c11 8 23 7 28 1 4-5 2-10-3-13"/>
-                <path class="sumi-body" d="M53 105c-7-5-10-12-6-19l8-14c2-4 6-5 10-2l14 13c9-4 19-6 31-6s22 2 31 6l14-13c4-3 8-2 10 2l8 14c4 7 1 14-6 19 9 7 14 16 14 27 0 20-24 33-71 33s-71-13-71-33c0-11 5-20 14-27Z"/>
-                <path class="sumi-ear-inner" d="m59 76 13 11c-5 0-9-1-15-4zm102 0-13 11c5 0 9-1 15-4z"/>
-                <g class="sumi-eyes"><ellipse cx="89" cy="118" rx="3.5" ry="5.5"/><ellipse cx="131" cy="118" rx="3.5" ry="5.5"/></g>
-                <path class="sumi-nose" d="M107 127q3-3 6 0l-3 3z"/>
-                <path class="sumi-mouth" d="M110 130v3m0 0c-2 3-5 3-7 1m7-1c2 3 5 3 7 1"/>
+                <use href="#sumi-shape-tail" class="sumi-tail poko-swish poko-loop"/>
+                <use href="#sumi-shape-body" class="sumi-body"/>
+                <use href="#sumi-shape-ears" class="sumi-ear-inner"/>
+                <use href="#sumi-shape-eyes" class="sumi-eyes poko-blink poko-loop"/>
+                <use href="#sumi-shape-face" class="sumi-face"/>
               </g>
             </svg>
           </div>
@@ -58,7 +66,7 @@
       <section class="controls" aria-label="アニメーションの調整">
         <div class="control-copy">
           <span class="control-title">動きのテンポ</span>
-          <span class="control-caption">6つの見本が自動でループ</span>
+          <span class="control-caption">猫とUIのモーションが自動でループ</span>
         </div>
         <label class="slider-wrap" for="duration">
           <span>せっかち</span>
@@ -69,11 +77,71 @@
         <button class="pause-button poko-pressable" id="toggle-motion" type="button" aria-pressed="false"><span aria-hidden="true">Ⅱ</span> <span class="pause-label">一時停止</span></button>
       </section>
 
+      <section class="cat-motion-section" id="character-motions" aria-labelledby="cat-motion-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true">●</span> オリジナルキャラクター「すみ」</p>
+            <h2 id="cat-motion-title">すみの、<span>12のモーション。</span></h2>
+          </div>
+          <p class="section-aside">お気に入りの動きを、<br>ゆっくりループで見てみよう。</p>
+        </div>
+        <div class="cat-motion-grid">
+          <article class="cat-motion-card" data-motion="float">
+            <div class="cat-motion-stage"><svg class="cat-motion-art poko-float poko-loop" viewBox="0 0 220 230" aria-hidden="true"><use href="#sumi-shape-tail" class="sumi-tail"/><use href="#sumi-shape-body" class="sumi-body"/><use href="#sumi-shape-ears" class="sumi-ear-inner"/><use href="#sumi-shape-eyes" class="sumi-eyes"/><use href="#sumi-shape-face" class="sumi-face"/></svg></div>
+            <div class="cat-motion-caption"><span>01 · FLOAT</span><strong>ふわり</strong></div>
+          </article>
+          <article class="cat-motion-card" data-motion="hop">
+            <div class="cat-motion-stage"><svg class="cat-motion-art poko-hop poko-loop" viewBox="0 0 220 230" aria-hidden="true"><use href="#sumi-shape-tail" class="sumi-tail"/><use href="#sumi-shape-body" class="sumi-body"/><use href="#sumi-shape-ears" class="sumi-ear-inner"/><use href="#sumi-shape-eyes" class="sumi-eyes"/><use href="#sumi-shape-face" class="sumi-face"/></svg></div>
+            <div class="cat-motion-caption"><span>02 · HOP</span><strong>ぴょこん</strong></div>
+          </article>
+          <article class="cat-motion-card" data-motion="swish">
+            <div class="cat-motion-stage"><svg class="cat-motion-art" viewBox="0 0 220 230" aria-hidden="true"><use href="#sumi-shape-tail" class="sumi-tail poko-swish poko-loop"/><use href="#sumi-shape-body" class="sumi-body"/><use href="#sumi-shape-ears" class="sumi-ear-inner"/><use href="#sumi-shape-eyes" class="sumi-eyes"/><use href="#sumi-shape-face" class="sumi-face"/></svg></div>
+            <div class="cat-motion-caption"><span>03 · TAIL</span><strong>しっぽふり</strong></div>
+          </article>
+          <article class="cat-motion-card" data-motion="walk">
+            <div class="cat-motion-stage"><svg class="cat-motion-art poko-walk poko-loop" viewBox="0 0 220 230" aria-hidden="true"><use href="#sumi-shape-tail" class="sumi-tail"/><use href="#sumi-shape-body" class="sumi-body"/><use href="#sumi-shape-ears" class="sumi-ear-inner"/><use href="#sumi-shape-eyes" class="sumi-eyes"/><use href="#sumi-shape-face" class="sumi-face"/></svg></div>
+            <div class="cat-motion-caption"><span>04 · WALK</span><strong>てくてく</strong></div>
+          </article>
+          <article class="cat-motion-card" data-motion="roll">
+            <div class="cat-motion-stage"><svg class="cat-motion-art poko-roll poko-loop" viewBox="0 0 220 230" aria-hidden="true"><use href="#sumi-shape-tail" class="sumi-tail"/><use href="#sumi-shape-body" class="sumi-body"/><use href="#sumi-shape-ears" class="sumi-ear-inner"/><use href="#sumi-shape-eyes" class="sumi-eyes"/><use href="#sumi-shape-face" class="sumi-face"/></svg></div>
+            <div class="cat-motion-caption"><span>05 · ROLL</span><strong>ころん</strong></div>
+          </article>
+          <article class="cat-motion-card" data-motion="blink">
+            <div class="cat-motion-stage"><svg class="cat-motion-art" viewBox="0 0 220 230" aria-hidden="true"><use href="#sumi-shape-tail" class="sumi-tail"/><use href="#sumi-shape-body" class="sumi-body"/><use href="#sumi-shape-ears" class="sumi-ear-inner"/><use href="#sumi-shape-eyes" class="sumi-eyes poko-blink poko-loop"/><use href="#sumi-shape-face" class="sumi-face"/></svg></div>
+            <div class="cat-motion-caption"><span>06 · BLINK</span><strong>うとうと</strong></div>
+          </article>
+          <article class="cat-motion-card" data-motion="stretch">
+            <div class="cat-motion-stage"><svg class="cat-motion-art poko-stretch poko-loop" viewBox="0 0 220 230" aria-hidden="true"><use href="#sumi-shape-tail" class="sumi-tail"/><use href="#sumi-shape-body" class="sumi-body"/><use href="#sumi-shape-ears" class="sumi-ear-inner"/><use href="#sumi-shape-eyes" class="sumi-eyes"/><use href="#sumi-shape-face" class="sumi-face"/></svg></div>
+            <div class="cat-motion-caption"><span>07 · STRETCH</span><strong>のびー</strong></div>
+          </article>
+          <article class="cat-motion-card" data-motion="breathe">
+            <div class="cat-motion-stage"><svg class="cat-motion-art poko-breathe poko-loop" viewBox="0 0 220 230" aria-hidden="true"><use href="#sumi-shape-tail" class="sumi-tail"/><use href="#sumi-shape-body" class="sumi-body"/><use href="#sumi-shape-ears" class="sumi-ear-inner"/><use href="#sumi-shape-eyes" class="sumi-eyes"/><use href="#sumi-shape-face" class="sumi-face"/></svg></div>
+            <div class="cat-motion-caption"><span>08 · BREATHE</span><strong>すぅ…</strong></div>
+          </article>
+          <article class="cat-motion-card" data-motion="peek">
+            <div class="cat-motion-stage"><svg class="cat-motion-art poko-peek poko-loop" viewBox="0 0 220 230" aria-hidden="true"><use href="#sumi-shape-tail" class="sumi-tail"/><use href="#sumi-shape-body" class="sumi-body"/><use href="#sumi-shape-ears" class="sumi-ear-inner"/><use href="#sumi-shape-eyes" class="sumi-eyes"/><use href="#sumi-shape-face" class="sumi-face"/></svg></div>
+            <div class="cat-motion-caption"><span>09 · PEEK</span><strong>ひょこっ</strong></div>
+          </article>
+          <article class="cat-motion-card" data-motion="shiver">
+            <div class="cat-motion-stage"><svg class="cat-motion-art poko-shiver poko-loop" viewBox="0 0 220 230" aria-hidden="true"><use href="#sumi-shape-tail" class="sumi-tail"/><use href="#sumi-shape-body" class="sumi-body"/><use href="#sumi-shape-ears" class="sumi-ear-inner"/><use href="#sumi-shape-eyes" class="sumi-eyes"/><use href="#sumi-shape-face" class="sumi-face"/></svg></div>
+            <div class="cat-motion-caption"><span>10 · SHIVER</span><strong>ぴくっ</strong></div>
+          </article>
+          <article class="cat-motion-card" data-motion="pulse">
+            <div class="cat-motion-stage"><svg class="cat-motion-art poko-pulse poko-loop" viewBox="0 0 220 230" aria-hidden="true"><use href="#sumi-shape-tail" class="sumi-tail"/><use href="#sumi-shape-body" class="sumi-body"/><use href="#sumi-shape-ears" class="sumi-ear-inner"/><use href="#sumi-shape-eyes" class="sumi-eyes"/><use href="#sumi-shape-face" class="sumi-face"/></svg></div>
+            <div class="cat-motion-caption"><span>11 · PULSE</span><strong>ぽよん</strong></div>
+          </article>
+          <article class="cat-motion-card" data-motion="jelly">
+            <div class="cat-motion-stage"><svg class="cat-motion-art poko-jelly poko-loop" viewBox="0 0 220 230" aria-hidden="true"><use href="#sumi-shape-tail" class="sumi-tail"/><use href="#sumi-shape-body" class="sumi-body"/><use href="#sumi-shape-ears" class="sumi-ear-inner"/><use href="#sumi-shape-eyes" class="sumi-eyes"/><use href="#sumi-shape-face" class="sumi-face"/></svg></div>
+            <div class="cat-motion-caption"><span>12 · JELLY</span><strong>ぷにっ</strong></div>
+          </article>
+        </div>
+      </section>
+
       <section class="presets-section" id="presets" aria-labelledby="presets-title">
         <div class="section-heading">
           <div>
             <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true">✎</span> UIの中で、どう動く？</p>
-            <h2 id="presets-title">アイコンといっしょに、<span>6つの動き。</span></h2>
+            <h2 id="presets-title">UIにも、<span>6つの動きを。</span></h2>
           </div>
           <p class="section-aside">それぞれのUIが、<br>自分のリズムで動きつづけるよ。</p>
         </div>

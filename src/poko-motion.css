@@ -5,7 +5,17 @@
 .poko-jelly,
 .poko-wiggle,
 .poko-float,
-.poko-rise {
+.poko-rise,
+.poko-hop,
+.poko-walk,
+.poko-roll,
+.poko-stretch,
+.poko-breathe,
+.poko-peek,
+.poko-shiver,
+.poko-swish,
+.poko-blink,
+.poko-pulse {
   animation-duration: var(--poko-duration, 560ms);
   animation-delay: var(--poko-delay, 0ms);
   animation-timing-function: var(--poko-ease, cubic-bezier(0.2, 0.85, 0.25, 1));
@@ -19,9 +29,28 @@
 .poko-wiggle { animation-name: poko-wiggle; }
 .poko-float { animation-name: poko-float; }
 .poko-rise { animation-name: poko-rise; }
+.poko-hop { animation-name: poko-hop; }
+.poko-walk { animation-name: poko-walk; }
+.poko-roll { animation-name: poko-roll; }
+.poko-stretch { animation-name: poko-stretch; }
+.poko-breathe { animation-name: poko-breathe; }
+.poko-peek { animation-name: poko-peek; }
+.poko-shiver { animation-name: poko-shiver; }
+.poko-swish { animation-name: poko-swish; }
+.poko-blink { animation-name: poko-blink; }
+.poko-pulse { animation-name: poko-pulse; }
 .poko-float {
   animation-duration: var(
     --poko-float-duration,
+    calc(
+      var(--poko-duration, 560ms) + var(--poko-duration, 560ms) +
+      var(--poko-duration, 560ms) + var(--poko-duration, 560ms)
+    )
+  );
+}
+.poko-roll {
+  animation-duration: var(
+    --poko-roll-duration,
     calc(
       var(--poko-duration, 560ms) + var(--poko-duration, 560ms) +
       var(--poko-duration, 560ms) + var(--poko-duration, 560ms)
@@ -90,6 +119,60 @@
   100% { opacity: 1; transform: translateY(0) scale(1); }
 }
 
+@keyframes poko-hop {
+  0%, 100% { transform: translateY(0) scale(1); }
+  18% { transform: translateY(2px) scale(1.06, 0.92); }
+  54% { transform: translateY(-17px) scale(0.97, 1.04); }
+  78% { transform: translateY(1px) scale(1.03, 0.97); }
+}
+@keyframes poko-walk {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  22% { transform: translateX(-7px) translateY(-2px) rotate(-3deg); }
+  48% { transform: translateX(1px) rotate(1deg); }
+  73% { transform: translateX(7px) translateY(-2px) rotate(3deg); }
+}
+@keyframes poko-roll {
+  0%, 62%, 100% { transform: rotate(0); }
+  69% { transform: rotate(25deg) translateY(2px); }
+  84% { transform: rotate(205deg) translateY(-1px); }
+  94% { transform: rotate(360deg); }
+}
+@keyframes poko-stretch {
+  0%, 100% { transform: scale(1, 1); }
+  32% { transform: scale(0.94, 1.1); }
+  66% { transform: scale(1.08, 0.94); }
+}
+@keyframes poko-breathe {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.035, 0.98); }
+}
+@keyframes poko-peek {
+  0%, 100% { opacity: 1; transform: translateY(0) scale(1); }
+  38% { opacity: 0.82; transform: translateY(8px) scale(0.96); }
+  72% { opacity: 1; transform: translateY(-2px) scale(1.02); }
+}
+@keyframes poko-shiver {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  20% { transform: translateX(-2px) rotate(-1deg); }
+  40% { transform: translateX(2px) rotate(1deg); }
+  60% { transform: translateX(-1px) rotate(-0.6deg); }
+  80% { transform: translateX(1px) rotate(0.5deg); }
+}
+@keyframes poko-swish {
+  0%, 100% { transform: rotate(0); }
+  32% { transform: rotate(14deg); }
+  68% { transform: rotate(-12deg); }
+}
+@keyframes poko-blink {
+  0%, 76%, 100% { transform: scaleY(1); }
+  80%, 84% { transform: scaleY(0.08); }
+}
+@keyframes poko-pulse {
+  0%, 100% { transform: scale(1); }
+  46% { transform: scale(1.09); }
+  68% { transform: scale(0.98); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .poko-animate,
   .poko-pop,
@@ -97,7 +180,17 @@
   .poko-jelly,
   .poko-wiggle,
   .poko-float,
-  .poko-rise {
+  .poko-rise,
+  .poko-hop,
+  .poko-walk,
+  .poko-roll,
+  .poko-stretch,
+  .poko-breathe,
+  .poko-peek,
+  .poko-shiver,
+  .poko-swish,
+  .poko-blink,
+  .poko-pulse {
     animation-duration: 0.01ms !important;
     animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;

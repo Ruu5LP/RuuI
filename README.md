@@ -1,6 +1,6 @@
 # Poko Motion
 
-Playful, accessible motion presets for web interfaces. Six small CSS animations, a tiny JavaScript replay helper, and no runtime dependencies.
+Playful, accessible motion presets for web interfaces. Sixteen small CSS animations, a tiny JavaScript replay helper, and no runtime dependencies.
 
 **Demo:** `demo/index.html` · [日本語](#日本語)
 
@@ -16,7 +16,9 @@ Import the stylesheet once, then add a preset class:
 
     <div class="poko-pop">Hello!</div>
 
-Available presets: `poko-pop`, `poko-bounce`, `poko-jelly`, `poko-wiggle`, `poko-float`, and `poko-rise`. Add `poko-loop` to repeat a motion, or use `poko-pressable` and `poko-liftable` for small interaction responses.
+Available presets: `poko-pop`, `poko-bounce`, `poko-jelly`, `poko-wiggle`, `poko-float`, `poko-rise`, `poko-hop`, `poko-walk`, `poko-roll`, `poko-stretch`, `poko-breathe`, `poko-peek`, `poko-shiver`, `poko-swish`, `poko-blink`, and `poko-pulse`. Add `poko-loop` to repeat a motion, or use `poko-pressable` and `poko-liftable` for small interaction responses.
+
+The demo also shows twelve looping motions for the original gray cat Sumi.
 
 ## Replay a motion
 
@@ -41,7 +43,7 @@ Set CSS custom properties on a container or a single element:
       --poko-ease: cubic-bezier(0.2, 0.85, 0.25, 1);
     }
 
-The defaults are 560ms, no delay, and a soft ease-out curve. Float loops use four times the base duration by default; set `--poko-float-duration` to change their pace directly. Use `--poko-iterations` to override the iteration count. The `poko-loop` class sets it to `infinite`.
+The defaults are 560ms, no delay, and a soft ease-out curve. Float and roll loops use four times the base duration by default; set `--poko-float-duration` or `--poko-roll-duration` to change their pace directly. Use `--poko-iterations` to override the iteration count. The `poko-loop` class sets it to `infinite`.
 
 ## Accessibility
 
@@ -59,7 +61,7 @@ MIT. See [LICENSE](LICENSE).
 
 ## 日本語
 
-Web UIに使える、軽量でアクセシブルなアニメーションプリセット集です。6種類のCSSアニメーション、小さな再生用JavaScript APIを提供し、実行時の依存パッケージはありません。
+Web UIに使える、軽量でアクセシブルなアニメーションプリセット集です。16種類のCSSアニメーション、小さな再生用JavaScript APIを提供し、実行時の依存パッケージはありません。
 
 ### GitHubから使う
 
@@ -73,7 +75,9 @@ GitHubリポジトリから直接インストールできます。
 
     <div class="poko-pop">こんにちは！</div>
 
-プリセットは `poko-pop`、`poko-bounce`、`poko-jelly`、`poko-wiggle`、`poko-float`、`poko-rise` です。`poko-loop` を追加すると繰り返し再生します。小さな操作反応には `poko-pressable` と `poko-liftable` を使えます。
+プリセットは `poko-pop`、`poko-bounce`、`poko-jelly`、`poko-wiggle`、`poko-float`、`poko-rise`、`poko-hop`、`poko-walk`、`poko-roll`、`poko-stretch`、`poko-breathe`、`poko-peek`、`poko-shiver`、`poko-swish`、`poko-blink`、`poko-pulse` です。`poko-loop` を追加すると繰り返し再生します。小さな操作反応には `poko-pressable` と `poko-liftable` を使えます。
+
+デモでは、オリジナルの灰色猫「すみ」の12パターンがループ再生します。
 
 ### 操作後に再生する
 
@@ -96,7 +100,7 @@ CSSカスタムプロパティで速度や遅延を調整できます。
       --poko-ease: cubic-bezier(0.2, 0.85, 0.25, 1);
     }
 
-既定値は560ms、遅延なし、柔らかいイーズアウトです。Floatのループは既定で基準時間の4倍です。`--poko-float-duration` で個別に速度を指定できます。`--poko-iterations` で繰り返し回数を変更でき、`poko-loop` は `infinite` に設定します。
+既定値は560ms、遅延なし、柔らかいイーズアウトです。FloatとRollのループは既定で基準時間の4倍です。`--poko-float-duration` と `--poko-roll-duration` で個別に速度を指定できます。`--poko-iterations` で繰り返し回数を変更でき、`poko-loop` は `infinite` に設定します。
 
 ### アクセシビリティ
 
