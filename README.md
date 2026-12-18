@@ -2,7 +2,7 @@
 
 Playful, accessible motion presets for web interfaces. Sixteen small CSS animations, a tiny JavaScript replay helper, and no runtime dependencies.
 
-**Demo:** `demo/index.html` · [日本語](#日本語)
+**[Demo](https://ruu5lp.github.io/RuuI/)** `index.html` · [日本語](#日本語)
 
 ## Use from GitHub
 
@@ -51,7 +51,7 @@ CSS animations and transitions shorten when `prefers-reduced-motion: reduce` is 
 
 ## Local demo
 
-Serve the repository root with any static HTTP server, then open `demo/index.html`. The demo uses browser modules and the Clipboard API, so it needs an HTTP origin rather than a `file:` URL. Its display typeface is loaded from Google Fonts; the library itself has no font, asset, or runtime dependencies.
+Serve the repository root with any static HTTP server, then open `index.html`. The demo uses browser modules and the Clipboard API, so it needs an HTTP origin rather than a `file:` URL. Its display typeface is loaded from Google Fonts; the library itself has no font, asset, or runtime dependencies.
 
 ## License
 
@@ -108,7 +108,7 @@ CSSカスタムプロパティで速度や遅延を調整できます。
 
 ### デモ
 
-リポジトリのルートを静的HTTPサーバーで配信して `demo/index.html` を開いてください。ブラウザモジュールとクリップボードAPIを使うため、`file:` ではなくHTTP経由で表示します。デモの表示用フォントはGoogle Fontsから読み込みます。ライブラリ自体にフォント、画像素材、実行時依存はありません。
+リポジトリのルートを静的HTTPサーバーで配信して `index.html` を開いてください。ブラウザモジュールとクリップボードAPIを使うため、`file:` ではなくHTTP経由で表示します。デモの表示用フォントはGoogle Fontsから読み込みます。ライブラリ自体にフォント、画像素材、実行時依存はありません。
 
 ### ライセンス
 
