@@ -1,4 +1,4 @@
-# Poko Motion
+# RuuI.
 
 Playful, accessible motion presets for web interfaces. Sixteen small CSS animations, a tiny JavaScript replay helper, and no runtime dependencies.
 
@@ -8,7 +8,7 @@ Playful, accessible motion presets for web interfaces. Sixteen small CSS animati
 
 Install directly from the public GitHub repository:
 
-    npm install github:Ruu5LP/poko-motion
+    npm install github:Ruu5LP/RuuI
 
 Import the stylesheet once, then add a preset class:
 
@@ -18,7 +18,7 @@ Import the stylesheet once, then add a preset class:
 
 Available presets: `poko-pop`, `poko-bounce`, `poko-jelly`, `poko-wiggle`, `poko-float`, `poko-rise`, `poko-hop`, `poko-walk`, `poko-roll`, `poko-stretch`, `poko-breathe`, `poko-peek`, `poko-shiver`, `poko-swish`, `poko-blink`, and `poko-pulse`. Add `poko-loop` to repeat a motion, or use `poko-pressable` and `poko-liftable` for small interaction responses.
 
-The demo features eight original gray cats in twelve looping group scenes.
+The demo features 16 looping UI scenes with a penguin and a ghost.
 
 ## Replay a motion
 
@@ -67,7 +67,7 @@ Web UIに使える、軽量でアクセシブルなアニメーションプリ�
 
 GitHubリポジトリから直接インストールできます。
 
-    npm install github:Ruu5LP/poko-motion
+    npm install github:Ruu5LP/RuuI
 
 スタイルシートを一度読み込み、要素にクラスを付けます。
 
@@ -77,7 +77,7 @@ GitHubリポジトリから直接インストールできます。
 
 プリセットは `poko-pop`、`poko-bounce`、`poko-jelly`、`poko-wiggle`、`poko-float`、`poko-rise`、`poko-hop`、`poko-walk`、`poko-roll`、`poko-stretch`、`poko-breathe`、`poko-peek`、`poko-shiver`、`poko-swish`、`poko-blink`、`poko-pulse` です。`poko-loop` を追加すると繰り返し再生します。小さな操作反応には `poko-pressable` と `poko-liftable` を使えます。
 
-デモでは、体型や耳、しっぽが異なる8匹の灰色猫が12の小場面でループします。
+ペンギンとおばけがUIに溶け込む16種類のループアニメーションを収録しています。
 
 ### 操作後に再生する
 
