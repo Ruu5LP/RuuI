@@ -109,6 +109,25 @@ h1 span::after { position: absolute; z-index: -1; right: -5px; bottom: 5px; left
 .cat-motion-art .sumi-body { fill: #85878a; }
 .cat-motion-art .sumi-ear-inner { fill: #a9aaac; }
 .cat-motion-art .sumi-eyes { fill: #f7f7f5; transform-box: fill-box; transform-origin: center; }
+
+.cat-motion-stage { position: relative; isolation: isolate; background: #f3f2ef; }
+.cat-motion-stage::before { content: ""; position: absolute; inset: 8px; border: 1px solid rgba(120,116,108,.1); border-radius: 9px; pointer-events: none; }
+.cat-motion-art { position: relative; z-index: 1; }
+.cat-motion-art .scene-cat { transform-box: fill-box; transform-origin: center; }
+.cat-motion-art .scene-props { fill: none; stroke: #d2cfc8; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.cat-motion-art .scene-cloud { fill: #e6e3dd; stroke: none; }
+.cat-motion-art .scene-doodle { stroke: #d5d1c8; stroke-dasharray: 2 7; }
+.cat-motion-art .scene-line { stroke: #bda9a4; stroke-width: 2; fill: none; }
+.cat-motion-art .scene-dot { fill: #c8beb0; stroke: none; }
+.cat-motion-art .scene-star { fill: #d8c9ad; stroke: none; }
+.cat-motion-art .scene-cushion { stroke: #d6d0c6; fill: none; }
+.cat-motion-art .scene-moon { fill: #e7dcc5; stroke: none; }
+.cat-motion-art .scene-z { fill: #aaa397; stroke: none; font: italic 18px Georgia, serif; }
+.cat-motion-art .scene-snow { stroke: #d0d8d9; stroke-width: 2; stroke-dasharray: 6 7; fill: none; }
+.cat-motion-art .scene-box-line { stroke: #bdb6ab; stroke-width: 2; fill: none; }
+.cat-motion-card:nth-child(4n + 2) .cat-motion-stage { background: #f0f2f1; }
+.cat-motion-card:nth-child(4n + 3) .cat-motion-stage { background: #f4f0ed; }
+.cat-motion-card:nth-child(4n) .cat-motion-stage { background: #f1f0f4; }
 .cat-motion-caption { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 11px 3px 3px; }
 .cat-motion-caption span { color: #a4a4a4; font-family: "DM Mono", monospace; font-size: 8px; }
 .cat-motion-caption strong { font-size: 12px; }
