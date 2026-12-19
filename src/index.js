@@ -14,20 +14,22 @@ export const presets = Object.freeze([
   "shiver",
   "swish",
   "blink",
-  "pulse"
+  "pulse",
 ]);
 
-const presetClasses = presets.map((preset) => "poko-" + preset);
+const presetClasses = presets.map((preset) => `poko-${preset}`);
 const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
 
 function shouldReduceMotion() {
-  return typeof window !== "undefined" &&
+  return (
+    typeof window !== "undefined" &&
     typeof window.matchMedia === "function" &&
-    window.matchMedia(reducedMotionQuery).matches;
+    window.matchMedia(reducedMotionQuery).matches
+  );
 }
 
 function assertElement(element) {
-  if (!element || !element.classList || typeof element.offsetWidth !== "number") {
+  if (!element?.classList || typeof element.offsetWidth !== "number") {
     throw new TypeError("Expected an Element as the first argument.");
   }
 }
@@ -41,12 +43,12 @@ export function playMotion(element, preset) {
   assertElement(element);
 
   if (!presets.includes(preset)) {
-    throw new RangeError("Unknown Poko Motion preset: " + String(preset));
+    throw new RangeError(`Unknown Poko Motion preset: ${String(preset)}`);
   }
 
   if (shouldReduceMotion()) return element;
 
-  const className = "poko-" + preset;
+  const className = `poko-${preset}`;
   for (const presetClass of presetClasses) {
     element.classList.remove(presetClass);
   }
@@ -65,4 +67,3 @@ export function stopMotion(element) {
   }
   return element;
 }
-

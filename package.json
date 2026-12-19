@@ -1,17 +1,35 @@
 {
   "name": "poko-motion",
   "version": "0.1.0",
+  "scripts": {
+    "dev": "node scripts/preview.js",
+    "lint": "biome lint . --error-on-warnings",
+    "format": "biome format --write .",
+    "check": "biome check . --error-on-warnings"
+  },
   "description": "Playful, accessible motion presets for web interfaces.",
   "type": "module",
   "license": "MIT",
-  "sideEffects": ["**/*.css"],
-  "files": ["src", "README.md", "LICENSE"],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
   "exports": {
     ".": "./src/index.js",
     "./poko-motion.css": "./src/poko-motion.css",
     "./package.json": "./package.json"
   },
-  "keywords": ["animation", "css", "motion", "micro-interactions", "ui"],
+  "keywords": [
+    "animation",
+    "css",
+    "motion",
+    "micro-interactions",
+    "ui"
+  ],
   "repository": {
     "type": "git",
     "url": "https://github.com/Ruu5LP/RuuI.git"
@@ -19,6 +37,8 @@
   "homepage": "https://github.com/Ruu5LP/RuuI#readme",
   "bugs": {
     "url": "https://github.com/Ruu5LP/RuuI/issues"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11"
   }
 }
-

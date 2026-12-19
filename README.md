@@ -18,7 +18,7 @@ Import the stylesheet once, then add a preset class:
 
 Available presets: `poko-pop`, `poko-bounce`, `poko-jelly`, `poko-wiggle`, `poko-float`, `poko-rise`, `poko-hop`, `poko-walk`, `poko-roll`, `poko-stretch`, `poko-breathe`, `poko-peek`, `poko-shiver`, `poko-swish`, `poko-blink`, and `poko-pulse`. Add `poko-loop` to repeat a motion, or use `poko-pressable` and `poko-liftable` for small interaction responses.
 
-The demo features 16 looping UI scenes with a penguin and a ghost.
+The demo features looping UI scenes with a penguin and a ghost.
 
 ## Replay a motion
 
@@ -51,7 +51,7 @@ CSS animations and transitions shorten when `prefers-reduced-motion: reduce` is 
 
 ## Local demo
 
-Serve the repository root with any static HTTP server, then open `index.html`. The demo uses browser modules and the Clipboard API, so it needs an HTTP origin rather than a `file:` URL. Its display typeface is loaded from Google Fonts; the library itself has no font, asset, or runtime dependencies.
+Run `npm ci` and `npm run dev` with Node.js 24. Open http://127.0.0.1:4187/ to load the gallery modules. The public site uses the same files without a build step.
 
 ## License
 
@@ -77,7 +77,7 @@ GitHubリポジトリから直接インストールできます。
 
 プリセットは `poko-pop`、`poko-bounce`、`poko-jelly`、`poko-wiggle`、`poko-float`、`poko-rise`、`poko-hop`、`poko-walk`、`poko-roll`、`poko-stretch`、`poko-breathe`、`poko-peek`、`poko-shiver`、`poko-swish`、`poko-blink`、`poko-pulse` です。`poko-loop` を追加すると繰り返し再生します。小さな操作反応には `poko-pressable` と `poko-liftable` を使えます。
 
-ペンギンとおばけがUIに溶け込む16種類のループアニメーションを収録しています。
+ペンギンとおばけがUIに溶け込むループアニメーションを収録しています。
 
 ### 操作後に再生する
 
@@ -108,7 +108,17 @@ CSSカスタムプロパティで速度や遅延を調整できます。
 
 ### デモ
 
-リポジトリのルートを静的HTTPサーバーで配信して `index.html` を開いてください。ブラウザモジュールとクリップボードAPIを使うため、`file:` ではなくHTTP経由で表示します。デモの表示用フォントはGoogle Fontsから読み込みます。ライブラリ自体にフォント、画像素材、実行時依存はありません。
+Node.js 24 で `npm ci`、`npm run dev` の順に実行し、http://127.0.0.1:4187/ を開きます。GitHub Pages ではビルド不要です。
+
+### 開発ガイド
+
+- `src/` は利用者向けの JS・CSS ライブラリです。
+- `gallery/main.js` は一覧・絞り込み・再生、`notebook.css` は見た目を管理します。
+- `gallery/scenes/` はカテゴリごとの作品集です。既存カテゴリへの追加は該当ファイルの scenes に作品を追加します。新カテゴリは `gallery/catalog.js` にも登録します。
+- 作品の `id` は全カテゴリで一意の正整数です。コピー済み CSS と対応するため、並べ替えても変更しません。`label` は作品名、`period` はミリ秒、`draw` は 200 × 160 の座標で 1 フレームを描く関数です。`t` は 0 以上 1 未満で一周します。
+- `gallery/drawing.js` はプレビューと `gallery/export.js` の CSS 書き出しに共通の描画処理です。
+
+`npm run lint` で静的解析、`npm run format` で整形、`npm run check` で整形・静的解析・インポート順を確認します。
 
 ### ライセンス
 

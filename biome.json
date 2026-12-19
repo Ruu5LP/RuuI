@@ -1,0 +1,24 @@
+{
+  "files": {
+    "includes": [
+      "gallery/**/*.js",
+      "gallery/**/*.css",
+      "scripts/**/*.js",
+      "src/**/*.js",
+      "src/**/*.css",
+      "package.json",
+      "biome.json"
+    ]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "lineWidth": 100
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended"
+    }
+  }
+}
