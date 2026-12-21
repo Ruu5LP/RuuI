@@ -17,8 +17,16 @@
 <path stroke-width="4" d="M146 31v4m15-5v4"/>
 <path d="M118 31l-8-7m14-2-2-10m59 54q20-2 20-25l-6 6m6-6 5 8M27 37v14m-6-7h12M182 8v10m-5-5h10"/>
 </svg></header>
-<div class="filters" role="group" aria-label="カテゴリで絞り込み"></div>
-<main></main>
+<div class="notebook">
+  <div class="index">
+    <div class="index-title">絞り込み</div>
+    <button class="index-toggle" aria-expanded="false" aria-controls="categories">
+      絞り込み <span>すべて</span>
+    </button>
+    <div id="categories" class="filters" role="group" aria-label="カテゴリで絞り込み"></div>
+  </div>
+  <main></main>
+</div>
 <output role="status"></output>
 <dialog><form method="dialog">CSSを選択してコピーしてください<textarea readonly aria-label="作品のCSS"></textarea><button>閉じる</button></form></dialog>
 <footer>—　RuuI.　—</footer>

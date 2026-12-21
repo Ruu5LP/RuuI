@@ -4,10 +4,16 @@ import { copyScene } from "./export.js";
 
 const canvases = [];
 const filters = document.querySelector(".filters");
+const indexToggle = document.querySelector(".index-toggle");
+const notebook = document.querySelector(".notebook");
+indexToggle.onclick = () => {
+  indexToggle.ariaExpanded = String(indexToggle.ariaExpanded !== "true");
+};
 const cards = [];
 let selected = -1;
 function selectGroup(id) {
   selected = id;
+  indexToggle.querySelector("span").textContent = groups[id]?.name ?? "すべて";
   cards.forEach((card, i) => {
     card.hidden = id !== -1 && i !== id;
   });
@@ -16,10 +22,41 @@ function selectGroup(id) {
   });
   sync();
 }
+function switchGroup(id) {
+  const animate = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  selectGroup(id);
+  indexToggle.ariaExpanded = "false";
+  if (indexToggle.offsetWidth) indexToggle.focus({ preventScroll: true });
+  if (notebook.getBoundingClientRect().top < 0) {
+    notebook.scrollIntoView({ block: "start", behavior: animate ? "smooth" : "instant" });
+  }
+  if (!animate) return;
+  const targets = notebook.querySelectorAll("article:not([hidden]) figure");
+  targets.forEach((item, i) => {
+    for (const animation of item.getAnimations()) animation.cancel();
+    item.animate(
+      [
+        { opacity: 0, translate: "0 13px", rotate: i % 2 ? "1.6deg" : "-1.6deg" },
+        { opacity: 1, translate: "0 -2px", rotate: "0deg", offset: 0.74 },
+        { opacity: 1, translate: "0 0", rotate: "0deg" },
+      ],
+      { duration: 390, delay: Math.min(i, 5) * 42, easing: "ease-out", fill: "backwards" },
+    );
+  });
+}
 function addFilter(name, id) {
   const filter = document.createElement("button");
-  filter.textContent = name;
-  filter.onclick = () => selectGroup(id);
+  const number = document.createElement("span");
+  number.setAttribute("aria-hidden", "true");
+  number.textContent = id < 0 ? "✳" : String(id + 1).padStart(2, "0");
+  number.insertAdjacentHTML(
+    "beforeend",
+    '<svg viewBox="0 0 34 28"><path pathLength="1" d="M26 4C14 -1 0 8 2 17S19 29 28 21S31 1 16 5"/></svg>',
+  );
+  const label = document.createElement("span");
+  label.textContent = name;
+  filter.append(number, label);
+  filter.onclick = () => switchGroup(id);
   filters.append(filter);
 }
 addFilter("すべて", -1);
@@ -34,8 +71,7 @@ for (const [i, { name, note, scenes }] of groups.entries()) {
     name +
     "</button></h2><section></section>";
   card.querySelector("button").onclick = () => {
-    selectGroup(selected === i ? -1 : i);
-    filters.scrollIntoView({ block: "start" });
+    switchGroup(selected === i ? -1 : i);
   };
   const memo = document.createElement("aside");
   memo.innerHTML =
