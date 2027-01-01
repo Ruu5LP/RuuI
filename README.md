@@ -1,12 +1,20 @@
-# RuuI.
+# RuuI. — UI Motion Notebook
 
-Playful, accessible motion presets for web interfaces. Sixteen small CSS animations, a tiny JavaScript replay helper, and no runtime dependencies.
+ペンギンが音量スライダーに乗ったり、おばけがダウンロードの進み具合を追いかけたり。身近なUIに遊び心を加えた、全38作品のアニメーションギャラリーです。
 
-**[Demo](https://ruu5lp.github.io/RuuI/)** `index.html` · [日本語](#日本語)
+[![音量スライダー、通知、ダウンロードのアニメーション](gallery-preview.gif)](https://ruu5lp.github.io/RuuI/)
 
-## Use from GitHub
+**[ギャラリーを開く ↗](https://ruu5lp.github.io/RuuI/)** · [日本語の使い方](#日本語) · [English](#english)
 
-Install directly from the public GitHub repository:
+## English
+
+Explore 38 animated UI scenes across eight categories, from form controls to media players.
+
+**To embed a scene**, open the [gallery](https://ruu5lp.github.io/RuuI/), choose a scene and click **CSS**. Paste the CSS into your stylesheet and the HTML from its first comment into your page. The CSS includes the artwork as an embedded WebP sprite sheet. No installation is needed.
+
+**To animate your own elements**, use the 16 CSS presets below. The package is named `poko-motion` and has no runtime dependencies.
+
+### Install the presets
 
     npm install github:Ruu5LP/RuuI
 
@@ -16,11 +24,16 @@ Import the stylesheet once, then add a preset class:
 
     <div class="poko-pop">Hello!</div>
 
-Available presets: `poko-pop`, `poko-bounce`, `poko-jelly`, `poko-wiggle`, `poko-float`, `poko-rise`, `poko-hop`, `poko-walk`, `poko-roll`, `poko-stretch`, `poko-breathe`, `poko-peek`, `poko-shiver`, `poko-swish`, `poko-blink`, and `poko-pulse`. Add `poko-loop` to repeat a motion, or use `poko-pressable` and `poko-liftable` for small interaction responses.
+**Presets**
 
-The demo features looping UI scenes with a penguin and a ghost.
+- `poko-pop` · `poko-bounce` · `poko-jelly` · `poko-wiggle`
+- `poko-float` · `poko-rise` · `poko-hop` · `poko-walk`
+- `poko-roll` · `poko-stretch` · `poko-breathe` · `poko-peek`
+- `poko-shiver` · `poko-swish` · `poko-blink` · `poko-pulse`
 
-## Replay a motion
+Add `poko-loop` to repeat a motion, or use `poko-pressable` and `poko-liftable` for small interaction responses.
+
+### Replay a motion
 
 Use the helper to replay a preset after an interaction. It removes other Poko presets from the same element before starting the requested one.
 
@@ -33,7 +46,7 @@ Use the helper to replay a preset after an interaction. It removes other Poko pr
 
 The helper returns the element, so calls can be chained. `stopMotion(element)` removes all Poko preset classes. Unknown preset names throw a `RangeError`.
 
-## Tune the feel
+### Tune the feel
 
 Set CSS custom properties on a container or a single element:
 
@@ -45,15 +58,15 @@ Set CSS custom properties on a container or a single element:
 
 The defaults are 560ms, no delay, and a soft ease-out curve. Float and roll loops use four times the base duration by default; set `--poko-float-duration` or `--poko-roll-duration` to change their pace directly. Use `--poko-iterations` to override the iteration count. The `poko-loop` class sets it to `infinite`.
 
-## Accessibility
+### Accessibility
 
 CSS animations and transitions shorten when `prefers-reduced-motion: reduce` is active. The JavaScript helper checks the same preference and skips replaying the animation.
 
-## Local demo
+### Local demo
 
 Run `npm ci` and `npm run dev` with Node.js 24. Open http://127.0.0.1:4187/ to load the gallery modules. The public site uses the same files without a build step.
 
-## License
+### License
 
 MIT. See [LICENSE](LICENSE).
 
@@ -61,11 +74,17 @@ MIT. See [LICENSE](LICENSE).
 
 ## 日本語
 
-Web UIに使える、軽量でアクセシブルなアニメーションプリセット集です。16種類のCSSアニメーション、小さな再生用JavaScript APIを提供し、実行時の依存パッケージはありません。
+### ギャラリーの作品をそのまま使う
 
-### GitHubから使う
+1. [ギャラリー](https://ruu5lp.github.io/RuuI/)で作品を選び、作品の下にある「CSS」を押します。
+2. コピーしたCSSをスタイルシートに貼り付けます。
+3. CSSの先頭のコメントにあるHTMLを、表示したい場所に貼り付けます。音量スライダーなら `<div class="ruui-001"></div>` です。
 
-GitHubリポジトリから直接インストールできます。
+画像はCSSに埋め込まれているので、別途ダウンロードする必要はありません。作品はループ再生されるアニメーションです。実際に音量を操作する機能は含まれていません。
+
+### 自分のボタンやアイコンに動きを付ける
+
+既存の要素には、16種類のCSSプリセットを使えます。パッケージ名は `poko-motion` です。次のコマンドでGitHubからインストールできます。
 
     npm install github:Ruu5LP/RuuI
 
@@ -75,9 +94,14 @@ GitHubリポジトリから直接インストールできます。
 
     <div class="poko-pop">こんにちは！</div>
 
-プリセットは `poko-pop`、`poko-bounce`、`poko-jelly`、`poko-wiggle`、`poko-float`、`poko-rise`、`poko-hop`、`poko-walk`、`poko-roll`、`poko-stretch`、`poko-breathe`、`poko-peek`、`poko-shiver`、`poko-swish`、`poko-blink`、`poko-pulse` です。`poko-loop` を追加すると繰り返し再生します。小さな操作反応には `poko-pressable` と `poko-liftable` を使えます。
+**プリセット一覧**
 
-ペンギンとおばけがUIに溶け込むループアニメーションを収録しています。
+- `poko-pop` · `poko-bounce` · `poko-jelly` · `poko-wiggle`
+- `poko-float` · `poko-rise` · `poko-hop` · `poko-walk`
+- `poko-roll` · `poko-stretch` · `poko-breathe` · `poko-peek`
+- `poko-shiver` · `poko-swish` · `poko-blink` · `poko-pulse`
+
+`poko-loop` を追加すると繰り返し再生します。小さな操作反応には `poko-pressable` と `poko-liftable` を使えます。
 
 ### 操作後に再生する
 
@@ -88,7 +112,7 @@ GitHubリポジトリから直接インストールできます。
       playMotion(badge, "jelly");
     });
 
-`playMotion` は同じ要素に付いている他のPokoプリセットを外し、指定した動きを再生します。戻り値は対象要素です。`stopMotion(element)` はPokoのプリセットクラスをすべて外します。未知のプリセット名を指定すると `RangeError` を返します。
+`playMotion` は同じ要素に付いている他のPokoプリセットを外し、指定した動きを再生します。戻り値は対象要素です。`stopMotion(element)` はPokoのプリセットクラスをすべて外します。未知のプリセット名を指定すると `RangeError` が発生します。
 
 ### 動きの調整
 
@@ -123,4 +147,3 @@ Node.js 24 で `npm ci`、`npm run dev` の順に実行し、http://127.0.0.1:41
 ### ライセンス
 
 MIT。詳細は [LICENSE](LICENSE) を参照してください。
-
